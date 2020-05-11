@@ -6,7 +6,7 @@
 ![example1](http://tiebapic.baidu.com/forum/pic/item/652ac4a1cd11728b4c28ca49dffcc3cec3fd2c7a.jpg)
 4. Then copy and paste modifications to the templates
 
-### Example on modifying Database
+### Example on modifying Database Schema
 1. Make changes to the Table classes in the python file, or add a new class to add in a new table:
 ![example](http://tiebapic.baidu.com/forum/pic/item/cfe17446f21fbe09e128857f7c600c338744ad16.jpg)
 2. To apply the modification to the local server, I can either delete existing database and rebuild or I can add changes manually to the accout.db
