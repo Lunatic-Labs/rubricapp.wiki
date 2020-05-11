@@ -10,6 +10,7 @@
 1. Make changes to the Table classes in the python file, or add a new class to add in a new table:
 ![example](http://tiebapic.baidu.com/forum/pic/item/cfe17446f21fbe09e128857f7c600c338744ad16.jpg)
 2. To apply the modification to the local server, I can either delete existing database and rebuild or I can add changes manually to the accout.db
+    
     a. [rebuild]Delete account.db, then modifying the code at the bottom of app.py, and run the app using the same command to rebuild the database: 
 ![example](http://tiebapic.baidu.com/forum/pic/item/e525a7f9d72a6059b049a7713f34349b033bba2f.jpg)
     
