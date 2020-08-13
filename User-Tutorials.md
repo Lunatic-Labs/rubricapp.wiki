@@ -35,13 +35,15 @@ In this tutorial you'll set up a new Project for evaluating students on the [ELI
  
 3. Click `(Download a sample roster files)`. This will download an Excel spreadsheet file (.xlsx) that contains the students in the course. See [Editing the roster file](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#editing-the-roster-file) for more information on the format of this file.
 
-4. Upload the roster by clicking `Choose file` and selecting the xlsx file you downloaded.
+4. Upload the roster by clicking `Choose file` and selecting the .xlsx file you downloaded.
 
 5. Click `(Browse sample rubric files)`. Navigate to the `teamwork` folder, click `teamwork_scale3.json`, then right-click the `Raw` button and choose `Save link as...` (if you cannot right-click, then click `Raw` then on the next page use Ctrl-s on Windows or Cmd-s on MacOS). If prompted with a file explorer, choose a place to save the file to. This action will download a rubric file (.json) that contains the contents of the rubric. See [Editing the rubric file](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#editing-the-rubric-file) for more information on the format of this file.
 
-6. Click `submit`
+6. Upload the rubric file by clicking `Choose file` and selecting the .json file you downloaded.
 
-7. You'll now see your Project called Teamwork in the list on the Projects page.
+7. Click `submit`
+
+8. You'll now see your Project called Teamwork in the list on the Projects page.
 
 ![The Projects page, showing only one Project in the list: Teamwork.](https://user-images.githubusercontent.com/1979690/90178275-482a5c00-dd71-11ea-9bf3-b7bcc165aa03.png)
 
