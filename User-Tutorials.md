@@ -169,6 +169,10 @@ You should use this method if:
 
 Each staff member creates their own Project with just their own subset of the class roster. Each staff member has to manage their Project separately. If you still want one person (e.g., the instructor) to be able to view all of these individual Projects, you can use the Sharing feature (Method 1) but in reverse. That is, have each TA share their project with the instructor.
 
+### Testing tips!
+
+If you want to try out Method 1 or Method 3 easily on your own, use the following tip to log into multiple accounts on the same device simultaneously. Open the website in "incognito" or "private" tabs.
+
 ## Editing the roster file
 
 (coming soon)
