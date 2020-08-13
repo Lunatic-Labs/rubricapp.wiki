@@ -123,7 +123,9 @@ Although this feature appears in `Manage Projects`, it is currently (as of 2020-
 
 ## When you have multiple raters in a course
 
-It may be common for an instructor and one or more teaching assistants (TAs) to share the task of rating the groups. This is especially desirable for courses with a large number of groups. There are three recommended methods.
+It may be common for an instructor and one or more teaching assistants (TAs) to share the task of rating the groups. This is especially desirable for courses with a large number of groups. There are three recommended methods. 
+
+**Tip:** If you want to try out Method 1 or Method 3 easily on your own, use the following tip to log into multiple accounts on the same device simultaneously. Open the website in "incognito" or "private" tabs, one for each account.
 
 ### Method 1: Use RubricApp's sharing feature
 
@@ -168,10 +170,6 @@ You should use this method if:
 * You want TAs to only have access to a subset of groups
 
 Each staff member creates their own Project with just their own subset of the class roster. Each staff member has to manage their Project separately. If you still want one person (e.g., the instructor) to be able to view all of these individual Projects, you can use the Sharing feature (Method 1) but in reverse. That is, have each TA share their project with the instructor.
-
-### Testing it by yourself!
-
-If you want to try out Method 1 or Method 3 easily on your own, use the following tip to log into multiple accounts on the same device simultaneously. Open the website in "incognito" or "private" tabs, one for each account.
 
 ## Editing the roster file
 
