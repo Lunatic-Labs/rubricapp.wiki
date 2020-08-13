@@ -76,7 +76,7 @@ In this tutorial, you will evaluate a number of groups on the Teamwork rubric. T
 
 1. If you are not already in the rating page, click `Projects` in the top menu bar, then click on the Project you want to use, then click on  the `Existing Evaluations` tab. Then click on the `a` button (meaning metagroup 'a').
 
-2. Let's suppose we are the instructor/TA assigned to rate groups in metagroup 'a'. If you aren't already in metagroup 'a', then you can click `Switch Meta-Group` in the left side menu and click `meta group a`. The breadcrumb at the top should read `Home > Projects > Teamwork1 > Week1 > a > B`. The 'a' here indicates 'metagroup a' and the 'B' here indicates group 'B'. You'll also see 'B' highlighted under `Switch Group` in the left side menu.
+2. Let's suppose we are the instructor/TA assigned to rate groups in metagroup 'a'. If you haven't already chosen metagroup 'a', then you can click `Switch Meta-Group` in the left side menu and click `meta group a`. The breadcrumb at the top should read `Home > Projects > Teamwork1 > Week1 > a > B`. The 'a' here indicates 'metagroup a' and the 'B' here indicates group 'B'. You'll also see 'B' highlighted under `Switch Group` in the left side menu.
 
 3. Let's rate group B. For the first category (Interacting), make your selections. Note that in the ELIPSS rubrics, the default level `N/A` means you did not rate the group, while the level `No Evidence (0)` means that you observed that the group members displayed no evidence that they "Communicated with each other and worked together". When you are done with the category, be sure to click `Save`.
 
