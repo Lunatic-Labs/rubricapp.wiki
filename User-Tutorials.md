@@ -96,3 +96,52 @@ As the instructor, during or after class you might be curious if any groups were
 3. Find the Evaluation you want to see the progress for. You'll see two items listing the number of Complete and Incomplete groups. The definition of "Complete" is only that **at least one** category has been rated for that group. If you click a group's name, it will take you to the rating page.
 
 4. If you do want to see which categories have been rated for a given group, you can click `Display all details` and look for checkmarks in every column.
+
+## Downloading data on group ratings
+
+You might like to download the ratings data for the purposes of offline analysis.
+
+1. Click `Manage Projects` in the top menu bar.
+2. Find the Project whose data you want.
+3. Click `Download all evaluations`. This will download an Excel spreadsheet file (.xlsx) containing the data.
+4. The spreadsheet has multiple sub-sheets. The ratings data is in the sub-sheet called `eva`.
+
+Likert scale data are given as the numeric score associated with the level. Checkbox data are given as a|b|c..., where the letters refer to the checkboxes in the order they appear in the rubric. Missing data are given as blank cells.
+
+## Emailing students feedback
+
+Although this feature appears in `Manage Projects`, it is currently (as of 2020-08-13) under repair. When it works again, the intended behavior is to send all students a PDF copy of the rubric with the ratings filled in. Students in the same group each receive an identical copy of the feedback. Please email [brandon-d-myers@uiowa](mailto:brandon-d-myers@uiowa.edu) if you have questions.
+
+## When you have multiple raters in a course.
+
+It may be common for an instructor and one or more teaching assistants to share the task of rating the groups. This is especially true for courses with a large number of groups. There are three recommended ways to approach this.
+
+### Method 1: Use RubricApp's sharing feature
+
+This tutorial will involve two sample users: instructor@example.com and ta@example.com. The instructor will own the Project, create evaluations, and may rate groups or may not. The TAs will only rate groups. You can repeat the sharing process for as many TAs as you need to.
+
+1. Make sure both the instructor and TA have created an account on RubricApp.
+
+#### Logged in as the instructor
+
+2. If the Project the instructor intends to share doesn't exist yet, create it in the usual way.
+3. Click `Manage Projects` in the top menu bar.
+4. Click `Manage` for the Project the instructor wishes to share.
+5. Scroll down to the area called `Permission` and click `Create new Permission to Share your Rubric`.
+6. Enter the username of your TA. In our example, this is ta@example.com. Then click `Share!`.
+7. Make sure you create the Evaluations for your Project. TAs are not able to do so.
+
+#### Logged in as the TA
+
+7. On the `Projects` page, click the `Shared project` tab. You should now see the instructor's project listed.
+8. Follow instructions for performing an evaluation.
+
+### Method 2: Share one account
+
+This one is self-explanatory. You are allowed to simultaneously be logged in on multiple devices at one time and rate different groups at the same time. It just means you'll have to share one set of credentials among all your staff members.
+
+### Method 3: Separate Project for each "metagroup"
+
+This method seems mostly inferior to Method 3, but we provide it if it somehow suits your situation (e.g., for some reason you don't want TAs to have access to other metagroups). Each staff member creates their own Project with just their own subset of the class roster. Each staff member has to manage their Project separately.
+
+If you want one person, e.g., the instructor, to be able to view all of these individual Projects, you can use the Sharing feature (Method 1) but in reverse. That is, have each TA share their project with the instructor.
