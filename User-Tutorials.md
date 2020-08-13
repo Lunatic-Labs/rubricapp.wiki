@@ -86,7 +86,7 @@ In this tutorial, you will evaluate a number of groups on the Teamwork rubric. T
 
 5. Rate another group by clicking its button under `Switch Group`.
 
-6. If we were assigned to a different metagroups, we could choose that metagroup under `Switch Meta-group`. You'll see the subset of groups change under `Switch Group`.
+6. If you were assigned to rate another metagroup, you could choose that metagroup under `Switch Meta-group`. As a result, you'll see the subset of groups change under `Switch Group`.
 
 ### Viewing overall progress
 
