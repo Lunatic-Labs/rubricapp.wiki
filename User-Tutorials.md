@@ -74,7 +74,7 @@ You can rate groups either during class or outside of class, depending on what y
 
 In this tutorial, you will evaluate a number of groups on the Teamwork rubric. The specific example assumes you've already created the Project called Teamwork using the sample roster, as well as an Evaluation called Week1.
 
-1. If you are not already in the rating page, click `Projects` in the top menu bar, then click on the Project you want to use, then click on  the `Existing Evaluations` tab. Then click on the `a` button (meaning [metagroup](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials) 'a').
+1. If you are not already in the rating page, click `Projects` in the top menu bar, then click on the Project you want to use, then click on  the `Existing Evaluations` tab. Then click on the `a` button (meaning [metagroup](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#what-is-a-metagroup) 'a').
 
 2. Let's suppose we are the instructor/TA assigned to rate groups in metagroup 'a'. If you haven't already chosen metagroup 'a', then you can click `Switch Meta-Group` in the left side menu and click `meta group a`. Let's rate group 'B'. Under `Switch Group`, if 'B' isn't already selected, then click 'B'. The breadcrumb at the top should now read `Home > Projects > Teamwork1 > Week1 > a > B`. The 'a' here indicates 'metagroup a' and the 'B' here indicates group 'B'. You'll also see 'B' highlighted under `Switch Group` in the left side menu.
 
