@@ -173,7 +173,18 @@ Each staff member creates their own Project with just their own subset of the cl
 
 ## Editing the roster file
 
-(coming soon)
+The roster file is an excel spreadsheet with four required columns.
+
+Student	Email	group	meta
+
+* Student - name of the student
+* Email - email of the student
+* group - name of the group student is assigned to. Must be exactly identical for members of the same group.
+* meta - name of the metagroup that the student's group is assigned to. All students in the same group should be in the same metagroup.
+
+### What is a metagroup?
+
+A metagroup is a group of groups. The purpose is to make it easier to view just a subset of groups while rating. For example, if you have three raters (e.g., instructor and 2 teaching assistants), you might create three metagroups.
 
 ## Editing the rubric file
 
