@@ -69,11 +69,11 @@ You can rate groups either during class or outside of class, depending on what y
 
 ### Perform an evaluation
 
-In this tutorial, you will evaluate a number of groups on the Teamwork rubric. The specific example assumes you've already created the Project called Teamwork using the sample roster, as well as an Evaluation called Week 1.
+In this tutorial, you will evaluate a number of groups on the Teamwork rubric. The specific example assumes you've already created the Project called Teamwork using the sample roster, as well as an Evaluation called Week1.
 
 1. If you are not already in the rating page, click `Projects` in the top menu bar, then click on the Project you want to use, then click on  the `Existing Evaluations` tab. Then click on the `a` button (meaning metagroup 'a').
 
-2. Let's suppose we are the instructor/TA assigned to rate groups in metagroup 'a'. If you aren't already in metagroup 'a', then you can click `Switch Meta-Group` in the left side menu and click `meta group a`. The breadcrumb at the top should read `Home > Projects > Teamwork1 > Week 1 > a > B`. The 'a' here indicates 'metagroup a' and the 'B' here indicates group 'B'. You'll also see 'B' highlighted under `Switch Group` in the left side menu.
+2. Let's suppose we are the instructor/TA assigned to rate groups in metagroup 'a'. If you aren't already in metagroup 'a', then you can click `Switch Meta-Group` in the left side menu and click `meta group a`. The breadcrumb at the top should read `Home > Projects > Teamwork1 > Week1 > a > B`. The 'a' here indicates 'metagroup a' and the 'B' here indicates group 'B'. You'll also see 'B' highlighted under `Switch Group` in the left side menu.
 
 3. Let's rate group B. For the first category (Interacting), make your selections. Note that in the ELIPSS rubrics, the default level `N/A` means you did not rate the group, while the level `No Evidence (0)` means that you observed that the group members displayed no evidence that they "Communicated with each other and worked together". When you are done with the category, be sure to click `Save`.
 
@@ -81,3 +81,18 @@ In this tutorial, you will evaluate a number of groups on the Teamwork rubric. T
 
 4. Rate group B on the rest of the categories. Or, if you want you can not rate them. Note that the `Save` button must be clicked each time  you are done with a category. Note that to help you see your progress, a category is hidden when you press its `Save` button. If you did want to redo the rating for the group, you can simply choose that group again under `Switch Group` in the left side menu. Then edit and save any categories that you need to.
 
+5. Rate another group by clicking its button under `Switch Group`.
+
+6. If we were assigned to other metagroups, we could choose that metagroup under `Switch Meta-group`. You'll see the set of groups listed in `Switch Group` change.
+
+### Viewing overall progress
+
+As the instructor, during or after class you might be curious if any groups were missed. There is a dashboard for getting this information.
+
+1. Click `Manage Projects` in the top menu bar.
+
+2. Find your Project in the list (e.g., Teamwork). Click its `Manage` button.
+
+3. Find the Evaluation you want to see the progress for. You'll see two items listing the number of Complete and Incomplete groups. The definition of "Complete" is only that **at least one** category has been rated for that group. If you click a group's name, it will take you to the rating page.
+
+4. If you do want to see which categories have been rated for a given group, you can click `Display all details` and look for checkmarks in every column.
