@@ -4,7 +4,7 @@ This tutorial is for any user of RubricApp (ELIPSS SkillBuilder). This includes 
 
 ## Device requirements
 
-RubricApp is designed for use with any device with an internet connection and a web browser. Use it on your computer, laptop, smartphone, or tablet!
+RubricApp is designed for use with any device with an internet connection and a web browser. Use it on your computer, smartphone, or tablet! 
 
 ## Create a new account and log in
 
@@ -14,7 +14,7 @@ RubricApp is designed for use with any device with an internet connection and a 
 
 ## Projects
 
-A "Project" in RubricApp consists of a single rubric and a single roster of student teams. The idea of a Project, then, is that you will rate teams on the same rubric multiple times throughout the semester. This lets you track growth over time.
+A "Project" in RubricApp consists of a single rubric and a single roster of student groups. The idea of a Project, then, is that you will rate groups on the same rubric multiple times throughout the semester. This lets you track growth over time.
 
 ### What if I want to use multiple rubrics throughout the semester?
 
@@ -36,4 +36,48 @@ In this tutorial you'll set up a new Project for evaluating students on the [ELI
 
 4. Upload the roster by clicking `Choose file` and selecting the xlsx file you downloaded.
 
-5. Click `(Browse sample rubric files)`. Navigate to the `teamwork` folder, click `teamwork_scale3.json`, then right-click the `Raw` button and choose `Save link as...` (if you cannot right-click, then click `Raw` then on the next page use Ctrl-s on Windows or Cmd-s on MacOS). Choose a place to download the file. This action will download a roster configuration file (.json) that contains the contents of the rubric. See EDITING THE RUBRIC FILE for more information on the format of this file.
+5. Click `(Browse sample rubric files)`. Navigate to the `teamwork` folder, click `teamwork_scale3.json`, then right-click the `Raw` button and choose `Save link as...` (if you cannot right-click, then click `Raw` then on the next page use Ctrl-s on Windows or Cmd-s on MacOS). If prompted with a file explorer, choose a place to save the file to. This action will download a rubric file (.json) that contains the contents of the rubric. See EDITING THE RUBRIC FILE for more information on the format of this file.
+
+6. Click `submit`
+
+7. You'll now see your Project called Teamwork in the list on the Projects page.
+
+![The Projects page, showing only one Project in the list: Teamwork.](https://user-images.githubusercontent.com/1979690/90178275-482a5c00-dd71-11ea-9bf3-b7bcc165aa03.png)
+
+## Evaluations
+
+Each Project in RubricApp can have any number of "Evaluations". An Evaluation represents a time in the semester when you rate all (or just some) of your groups on the rubric's criteria. You can look at performance over multiple Evaluations to see how groups grow in the skill you are working on.
+
+### Create a new Evaluation
+
+Ideally, do the creation of a new Evaluation before class begins.
+
+1. If not already in Home > Projects, get there by clicking `Projects` in the top menu bar.
+2. Click the Project whose rubric you wish to evaluate students on. In our example, we'll pick the Project called Teamwork.
+
+![The Projects page, showing only one Project in the list: Teamwork.](https://user-images.githubusercontent.com/1979690/90178275-482a5c00-dd71-11ea-9bf3-b7bcc165aa03.png)
+
+3. Click the `Create a New Evaluation` tab. Enter an Evaluation name (and optionally, description) that will help you remember when you did the Evaluation. In our example, we'll call the first Evaluation "Week 1" and leave the description blank. Click the `Create a New Evaluation` button.
+
+![The new evaluation page. Filling in evaluation name field with "Week 1" and leaving the description field blank.](https://user-images.githubusercontent.com/1979690/90180353-73fb1100-dd74-11ea-8890-403efe8fdf0b.png)
+
+4. The website will take you directly into the rating page.
+
+## Rating groups
+
+You can rate groups either during class or outside of class, depending on what you are evaluating.
+
+### Perform an evaluation
+
+In this tutorial, you will evaluate a number of groups on the Teamwork rubric. The specific example assumes you've already created the Project called Teamwork using the sample roster, as well as an Evaluation called Week 1.
+
+1. If you are not already in the rating page, click `Projects` in the top menu bar, then click on the Project you want to use, then click on  the `Existing Evaluations` tab. Then click on the `a` button (meaning metagroup 'a').
+
+2. Let's suppose we are the instructor/TA assigned to rate groups in metagroup 'a'. If you aren't already in metagroup 'a', then you can click `Switch Meta-Group` in the left side menu and click `meta group a`. The breadcrumb at the top should read `Home > Projects > Teamwork1 > Week 1 > a > B`. The 'a' here indicates 'metagroup a' and the 'B' here indicates group 'B'. You'll also see 'B' highlighted under `Switch Group` in the left side menu.
+
+3. Let's rate group B. For the first category (Interacting), make your selections. Note that in the ELIPSS rubrics, the default level `N/A` means you did not rate the group, while the level `No Evidence (0)` means that you observed that the group members displayed no evidence that they "Communicated with each other and worked together". When you are done with the category, be sure to click `Save`.
+
+![The interacting category of Teamwork rubric on the rating page. We've clicked Rarely 1 and the second and third Observed Characteristics.](https://user-images.githubusercontent.com/1979690/90182554-c427a280-dd77-11ea-86f6-a2220981ba40.png)
+
+4. Rate group B on the rest of the categories. Or, if you want you can not rate them. Note that the `Save` button must be clicked each time  you are done with a category. Note that to help you see your progress, a category is hidden when you press its `Save` button. If you did want to redo the rating for the group, you can simply choose that group again under `Switch Group` in the left side menu. Then edit and save any categories that you need to.
+
