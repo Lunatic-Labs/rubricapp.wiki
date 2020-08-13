@@ -49,11 +49,11 @@ In this tutorial you'll set up a new Project for evaluating students on the [ELI
 
 ## Evaluations
 
-Each Project in RubricApp can have any number of "Evaluations". An Evaluation represents a time in the semester when you rate all (or just some) of your groups on the rubric's criteria. You can look at performance over multiple Evaluations to see how groups grow in the skill you are working on.
+Each Project in RubricApp can have any number of "Evaluations". An Evaluation represents a time in the semester (e.g., a class period) when you rate all (or just some) of your groups on the rubric's criteria. You can look at performance over multiple Evaluations to see how groups grow in the skill you are working on.
 
 ### Create a new Evaluation
 
-Ideally, create the new Evaluation before class begins.
+Ideally, create the new Evaluation before the class period begins.
 
 1. If not already in Home > Projects, get there by clicking `Projects` in the top menu bar.
 2. Click the Project whose rubric you wish to evaluate students on. In our example, we'll pick the Project called Teamwork.
