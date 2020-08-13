@@ -82,7 +82,7 @@ In this tutorial, you will evaluate a number of groups on the Teamwork rubric. T
 
 ![The interacting category of Teamwork rubric on the rating page. We've clicked Rarely 1 and the second and third Observed Characteristics.](https://user-images.githubusercontent.com/1979690/90182554-c427a280-dd77-11ea-86f6-a2220981ba40.png)
 
-4. Rate group B on the rest of the categories. Or, if you want you can not rate them. Note that the `Save` button must be clicked each time  you are done with a category. Note that to help you see your progress, a category is hidden when you press its `Save` button. If you did want to redo the rating for the group, you can simply choose that group again under `Switch Group` in the left side menu. Then edit and save any categories that you need to.
+4. Rate group B on the rest of the categories. Or, if you want you can choose not to rate them. Note that the `Save` button must be clicked each time you are done with a category. Note that saved ratings can be changed - you can always re-rate a category and press `Save` again.
 
 5. Rate another group by clicking its button under `Switch Group`.
 
