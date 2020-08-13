@@ -9,8 +9,9 @@ RubricApp is designed for use with any device with an internet connection and a 
 ## Create a new account and log in
 
 1. From the homepage, click `Signup`.
-2. Enter an email address and a password. Your email address serves as your username, and for security **the password should be unique for this website**! Click `Create account`.
-3. You'll be taken back to the login page. Enter your email address and password again to login.
+2. Enter an email address and a password. Your email address serves as your username, and for security **the password should be unique for this website**! 
+3. Click `Create account`.
+4. You'll be taken back to the login page. Enter your email address and password again to login.
 
 ## Projects
 
