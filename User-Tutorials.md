@@ -142,6 +142,6 @@ This one is self-explanatory. You are allowed to simultaneously be logged in on 
 
 ### Method 3: Separate Project for each "metagroup"
 
-This method seems mostly inferior to Method 3, but we provide it if it somehow suits your situation (e.g., for some reason you don't want TAs to have access to other metagroups). Each staff member creates their own Project with just their own subset of the class roster. Each staff member has to manage their Project separately.
+This method seems mostly inferior to Method 1, but we provide it if it somehow suits your situation (e.g., for some reason you don't want TAs to have access to other metagroups). Each staff member creates their own Project with just their own subset of the class roster. Each staff member has to manage their Project separately.
 
 If you want one person, e.g., the instructor, to be able to view all of these individual Projects, you can use the Sharing feature (Method 1) but in reverse. That is, have each TA share their project with the instructor.
