@@ -53,7 +53,7 @@ Each Project in RubricApp can have any number of "Evaluations". An Evaluation re
 
 ### Create a new Evaluation
 
-Ideally, do the creation of a new Evaluation before class begins.
+Ideally, create the new Evaluation before class begins.
 
 1. If not already in Home > Projects, get there by clicking `Projects` in the top menu bar.
 2. Click the Project whose rubric you wish to evaluate students on. In our example, we'll pick the Project called Teamwork.
