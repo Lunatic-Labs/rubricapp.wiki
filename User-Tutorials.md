@@ -112,9 +112,9 @@ Likert scale data are given as the numeric score associated with the level. Chec
 
 Although this feature appears in `Manage Projects`, it is currently (as of 2020-08-13) under repair. When it works again, the intended behavior is to send all students a PDF copy of the rubric with the ratings filled in. Students in the same group each receive an identical copy of the feedback. Please email [brandon-d-myers@uiowa](mailto:brandon-d-myers@uiowa.edu) if you have questions.
 
-## When you have multiple raters in a course.
+## When you have multiple raters in a course
 
-It may be common for an instructor and one or more teaching assistants to share the task of rating the groups. This is especially true for courses with a large number of groups. There are three recommended ways to approach this.
+It may be common for an instructor and one or more teaching assistants (TAs) to share the task of rating the groups. This is especially desirable for courses with a large number of groups. There are three recommended ways to approach this.
 
 ### Method 1: Use RubricApp's sharing feature
 
