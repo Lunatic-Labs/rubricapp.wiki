@@ -118,6 +118,12 @@ It may be common for an instructor and one or more teaching assistants to share 
 
 ### Method 1: Use RubricApp's sharing feature
 
+You should use this method if:
+
+* You want to maintain separate accounts between users
+* It is okay if all TAs are granted access to view and rate the whole class roster
+* You want to use the metagroups feature to assign subsets of groups to TAs
+
 This tutorial will involve two sample users: instructor@example.com and ta@example.com. The instructor will own the Project, create evaluations, and may rate groups or may not. The TAs will only rate groups. You can repeat the sharing process for as many TAs as you need to.
 
 1. Make sure both the instructor and TA have created an account on RubricApp.
@@ -138,10 +144,18 @@ This tutorial will involve two sample users: instructor@example.com and ta@examp
 
 ### Method 2: Share one account
 
+You should use this method if:
+
+* You don't mind sharing a single account between all users
+* You want to use the metagroups feature to assign subsets of groups to TAs
+
 This one is self-explanatory. You are allowed to simultaneously be logged in on multiple devices at one time and rate different groups at the same time. It just means you'll have to share one set of credentials among all your staff members.
 
 ### Method 3: Separate Project in different accounts for each "metagroup"
 
-This method seems mostly inferior to Method 1, but we provide it if it somehow suits your situation (e.g., for some reason you don't want TAs to have access to other metagroups). 
+You should use this method if:
+
+* You want to maintain separate accounts between users
+* You want TAs to only have access to a subset of groups
 
 Each staff member creates their own Project with just their own subset of the class roster. Each staff member has to manage their Project separately. If you still want one person (e.g., the instructor) to be able to view all of these individual Projects, you can use the Sharing feature (Method 1) but in reverse. That is, have each TA share their project with the instructor.
