@@ -184,7 +184,7 @@ Student	Email	group	meta
 
 ### What is a metagroup?
 
-A metagroup is a group of groups. The purpose is to make it easier to view just a subset of groups while rating. For example, if you have three raters (e.g., instructor and 2 teaching assistants), you might create three metagroups.
+A metagroup is a group of groups. The purpose is to make it easier to view just a subset of groups while rating. For example, if you have four raters (e.g., instructor and 3 teaching assistants) or four different sections, you might create four metagroups.
 
 ## Editing the rubric file
 
