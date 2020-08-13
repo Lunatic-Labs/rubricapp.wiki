@@ -102,7 +102,7 @@ As the instructor, during or after class you might be curious if any groups were
 
 ## Downloading data on group ratings
 
-You might like to download the ratings data for the purposes of offline analysis.
+You might like to download the ratings data for the purposes of analysis.
 
 1. Click `Manage Projects` in the top menu bar.
 2. Find the Project whose data you want.
