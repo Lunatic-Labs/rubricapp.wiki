@@ -1,4 +1,4 @@
-# Who tutorial is for
+# Who this tutorial is for
 
 This tutorial is for any user of RubricApp (ELIPSS SkillBuilder). This includes instructors, teaching assistants, and researchers.
 
