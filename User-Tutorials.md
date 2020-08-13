@@ -2,26 +2,26 @@
 
 This tutorial is for any user of RubricApp (ELIPSS SkillBuilder). This includes instructors, teaching assistants, and researchers.
 
-## Device requirements
+# Device requirements
 
 RubricApp is designed for use with any device with an internet connection and a web browser. Use it on your computer, smartphone, or tablet! 
 
-## Create a new account and log in
+# Create a new account and log in
 
 1. From the homepage, click `Signup`.
 2. Enter an email address and a password. Your email address serves as your username, and for security **the password should be unique for this website**! 
 3. Click `Create account`.
 4. You'll be taken back to the login page. Enter your email address and password again to login.
 
-## Projects
+# Projects
 
 A "Project" in RubricApp consists of a single rubric and a single roster of student groups. The idea of a Project, then, is that you will rate groups on the same rubric multiple times throughout the semester. This lets you track growth over time.
 
-### What if I want to use multiple rubrics throughout the semester?
+## What if I want to use multiple rubrics throughout the semester?
 
 All you need to do is create a new Project for each rubric that you plan to use.
 
-### Create a new Project
+## Create a new Project
 
 In this tutorial you'll set up a new Project for evaluating students on the [ELIPSS rubric for Teamwork](http://elipss.com/process-skills.html).
 
@@ -47,11 +47,11 @@ In this tutorial you'll set up a new Project for evaluating students on the [ELI
 
 ![The Projects page, showing only one Project in the list: Teamwork.](https://user-images.githubusercontent.com/1979690/90178275-482a5c00-dd71-11ea-9bf3-b7bcc165aa03.png)
 
-## Evaluations
+# Evaluations
 
 Each Project in RubricApp can have any number of "Evaluations". An Evaluation represents a time in the semester (e.g., a class period) when you rate all (or just some) of your groups on the rubric's criteria. You can look at performance over multiple Evaluations to see how groups grow in the skill you are working on.
 
-### Create a new Evaluation
+## Create a new Evaluation
 
 Ideally, create the new Evaluation before the class period begins.
 
@@ -66,11 +66,11 @@ Ideally, create the new Evaluation before the class period begins.
 
 4. The website will take you directly into the rating page.
 
-## Rating groups
+# Rating groups
 
 You can rate groups either during class or outside of class, depending on what you are evaluating.
 
-### Perform an evaluation
+## Perform an evaluation
 
 In this tutorial, you will evaluate a number of groups on the Teamwork rubric. The specific example assumes you've already created the Project called Teamwork using the sample roster, as well as an Evaluation called Week1.
 
@@ -88,7 +88,7 @@ In this tutorial, you will evaluate a number of groups on the Teamwork rubric. T
 
 6. If you were assigned to rate another metagroup, you could choose that metagroup under `Switch Meta-group`. As a result, you'll see the subset of groups change under `Switch Group`.
 
-### Viewing overall progress
+## Viewing overall progress
 
 As the instructor, during or after class you might be curious if any groups were missed. There is a dashboard for getting this information.
 
@@ -100,7 +100,7 @@ As the instructor, during or after class you might be curious if any groups were
 
 4. If you do want to see which categories have been rated for a given group, you can click `Display all details` and look for checkmarks in every column.
 
-## Downloading data on group ratings
+# Downloading data on group ratings
 
 You might like to download the ratings data for the purposes of analysis.
 
@@ -109,7 +109,7 @@ You might like to download the ratings data for the purposes of analysis.
 3. Click `Download all evaluations`. This will download an Excel spreadsheet file (.xlsx) containing the data.
 4. The spreadsheet has multiple sub-sheets. The ratings data is in the sub-sheet called `eva`.
 
-### Sub-sheets explained
+## Sub-sheets explained
 
 * eva - Likert scale data are given as the numeric score associated with the level. Checkbox data are given as a|b|c..., where the letters refer to the checkboxes in the order they appear in the rubric. Missing data are given as blank cells.
 
@@ -117,17 +117,17 @@ You might like to download the ratings data for the purposes of analysis.
 * meta - The assignment of groups into metagroups.
 * group - the student emails assigned to each group
 
-## Emailing students feedback
+# Emailing students feedback
 
 Although this feature appears in `Manage Projects`, it is currently (as of 2020-08-13) under repair. When it works again, the intended behavior is to send all students a PDF copy of the rubric with the ratings filled in. Students in the same group each receive an identical copy of the feedback. Please email [brandon-d-myers@uiowa.edu](mailto:brandon-d-myers@uiowa.edu) if you have questions.
 
-## When you have multiple raters in a course
+# When you have multiple raters in a course
 
 It may be common for an instructor and one or more teaching assistants (TAs) to share the task of rating the groups. This is especially desirable for courses with a large number of groups. There are three recommended methods. 
 
 **Tip:** If you want to try out Method 1 or Method 3 easily on your own, use the following tip to log into multiple accounts on the same device simultaneously. Open the website in "incognito" or "private" tabs, one for each account.
 
-### Method 1: Use RubricApp's sharing feature
+## Method 1: Use RubricApp's sharing feature
 
 You should use this method if:
 
@@ -139,7 +139,7 @@ This tutorial will involve two sample users: instructor@example.com and ta@examp
 
 1. Make sure both the instructor and TA have created an account on RubricApp.
 
-#### Logged in as the instructor
+### Logged in as the instructor
 
 2. If the Project the instructor intends to share doesn't exist yet, create it in the usual way.
 3. Click `Manage Projects` in the top menu bar.
@@ -148,12 +148,12 @@ This tutorial will involve two sample users: instructor@example.com and ta@examp
 6. Enter the username of your TA. In our example, this is ta@example.com. Then click `Share!`.
 7. Make sure you create the Evaluations for your Project. TAs are not able to do so.
 
-#### Logged in as the TA
+### Logged in as the TA
 
 7. On the `Projects` page, click the `Shared project` tab. You should now see the instructor's project listed.
 8. Follow instructions for performing an evaluation.
 
-### Method 2: Share one account
+## Method 2: Share one account
 
 You should use this method if:
 
@@ -162,7 +162,7 @@ You should use this method if:
 
 You are allowed to simultaneously be logged in on multiple devices at one time and rate different groups at the same time. It just means you'll have to share one set of credentials among all your staff members.
 
-### Method 3: Separate Project in different accounts for each "metagroup"
+## Method 3: Separate Project in different accounts for each "metagroup"
 
 You should use this method if:
 
@@ -171,7 +171,7 @@ You should use this method if:
 
 Each staff member creates their own Project with just their own subset of the class roster. Each staff member has to manage their Project separately. If you still want one person (e.g., the instructor) to be able to view all of these individual Projects, you can use the Sharing feature (Method 1) but in reverse. That is, have each TA share their project with the instructor.
 
-## Editing the roster file
+# Editing the roster file
 
 The roster file is an excel spreadsheet with four required columns.
 
@@ -182,10 +182,10 @@ Student	Email	group	meta
 * group - name of the group student is assigned to. Must be exactly identical for members of the same group.
 * meta - name of the metagroup that the student's group is assigned to. All students in the same group should be in the same metagroup.
 
-### What is a metagroup?
+## What is a metagroup?
 
 A metagroup is a group of groups. The purpose is to make it easier to view just a subset of groups while rating. For example, if you have four raters (e.g., instructor and 3 teaching assistants) or four different sections, you might create four metagroups.
 
-## Editing the rubric file
+# Editing the rubric file
 
 (coming soon)
