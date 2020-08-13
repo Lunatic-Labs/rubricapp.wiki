@@ -146,7 +146,7 @@ This tutorial will involve two sample users: instructor@example.com and ta@examp
 
 You should use this method if:
 
-* You don't mind sharing a single account between all users
+* You are okay with sharing a single account and credentials between all staff members
 * You want to use the metagroups feature to assign subsets of groups to TAs
 
 This one is self-explanatory. You are allowed to simultaneously be logged in on multiple devices at one time and rate different groups at the same time. It just means you'll have to share one set of credentials among all your staff members.
