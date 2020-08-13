@@ -119,7 +119,7 @@ You might like to download the ratings data for the purposes of analysis.
 
 ## Emailing students feedback
 
-Although this feature appears in `Manage Projects`, it is currently (as of 2020-08-13) under repair. When it works again, the intended behavior is to send all students a PDF copy of the rubric with the ratings filled in. Students in the same group each receive an identical copy of the feedback. Please email [brandon-d-myers@uiowa](mailto:brandon-d-myers@uiowa.edu) if you have questions.
+Although this feature appears in `Manage Projects`, it is currently (as of 2020-08-13) under repair. When it works again, the intended behavior is to send all students a PDF copy of the rubric with the ratings filled in. Students in the same group each receive an identical copy of the feedback. Please email [brandon-d-myers@uiowa.edu](mailto:brandon-d-myers@uiowa.edu) if you have questions.
 
 ## When you have multiple raters in a course
 
