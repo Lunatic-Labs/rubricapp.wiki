@@ -109,7 +109,13 @@ You might like to download the ratings data for the purposes of analysis.
 3. Click `Download all evaluations`. This will download an Excel spreadsheet file (.xlsx) containing the data.
 4. The spreadsheet has multiple sub-sheets. The ratings data is in the sub-sheet called `eva`.
 
-Likert scale data are given as the numeric score associated with the level. Checkbox data are given as a|b|c..., where the letters refer to the checkboxes in the order they appear in the rubric. Missing data are given as blank cells.
+### Sub-sheets explained
+
+* eva - Likert scale data are given as the numeric score associated with the level. Checkbox data are given as a|b|c..., where the letters refer to the checkboxes in the order they appear in the rubric. Missing data are given as blank cells.
+
+* students - One row per student.
+* meta - The assignment of groups into metagroups.
+* group - the student emails assigned to each group
 
 ## Emailing students feedback
 
