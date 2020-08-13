@@ -2,6 +2,19 @@
 
 This tutorial is for any user of RubricApp (ELIPSS SkillBuilder). This includes instructors, teaching assistants, and researchers.
 
+# Table of contents
+
+* [Device requirements](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#device-requirements)
+* [Create a new account and log in](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#create-a-new-account-and-log-in)
+* [Projects](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#projects)
+* [Evaluations](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#evaluations)
+* [Rating groups](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#rating-your-groups)
+* [Downloading data on group ratings](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#downloading-data-on-group-ratings)
+* [Emailing students feedback](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#emailing-students-feedback)
+* [When you have multiple raters in a course](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#when-you-have-multiple-raters-in-a-course)
+* [Editing the roster file](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#editing-the-roster-file)
+* [Editing the rubric file](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#editing-the-rubric-file)
+
 # Device requirements
 
 RubricApp is designed for use with any device with an internet connection and a web browser. Use it on your computer, smartphone, or tablet! 
