@@ -171,7 +171,7 @@ Each staff member creates their own Project with just their own subset of the cl
 
 ### Testing it by yourself!
 
-If you want to try out Method 1 or Method 3 easily on your own, use the following tip to log into multiple accounts on the same device simultaneously. Open the website in "incognito" or "private" tabs.
+If you want to try out Method 1 or Method 3 easily on your own, use the following tip to log into multiple accounts on the same device simultaneously. Open the website in "incognito" or "private" tabs, one for each account.
 
 ## Editing the roster file
 
