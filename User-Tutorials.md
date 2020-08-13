@@ -33,11 +33,11 @@ In this tutorial you'll set up a new Project for evaluating students on the [ELI
 
 ![The Create New Project page, with project name filled in with "Teamwork" and description filled in with "A sample project using an ELIPSS rubric for Teamwork"](https://user-images.githubusercontent.com/1979690/90176218-3e532980-dd6e-11ea-94e3-8a175773846d.png)
  
-3. Click `(Download a sample roster files)`. This will download an Excel spreadsheet file (.xlsx) that contains the students in the course. See EDITING THE ROSTER FILE for more information on the format of this file.
+3. Click `(Download a sample roster files)`. This will download an Excel spreadsheet file (.xlsx) that contains the students in the course. See [Editing the roster file](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#editing-the-roster-file) for more information on the format of this file.
 
 4. Upload the roster by clicking `Choose file` and selecting the xlsx file you downloaded.
 
-5. Click `(Browse sample rubric files)`. Navigate to the `teamwork` folder, click `teamwork_scale3.json`, then right-click the `Raw` button and choose `Save link as...` (if you cannot right-click, then click `Raw` then on the next page use Ctrl-s on Windows or Cmd-s on MacOS). If prompted with a file explorer, choose a place to save the file to. This action will download a rubric file (.json) that contains the contents of the rubric. See EDITING THE RUBRIC FILE for more information on the format of this file.
+5. Click `(Browse sample rubric files)`. Navigate to the `teamwork` folder, click `teamwork_scale3.json`, then right-click the `Raw` button and choose `Save link as...` (if you cannot right-click, then click `Raw` then on the next page use Ctrl-s on Windows or Cmd-s on MacOS). If prompted with a file explorer, choose a place to save the file to. This action will download a rubric file (.json) that contains the contents of the rubric. See [Editing the rubric file](https://github.com/sotl-technology/rubricapp/wiki/User-Tutorials#editing-the-rubric-file) for more information on the format of this file.
 
 6. Click `submit`
 
