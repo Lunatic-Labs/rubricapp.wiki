@@ -114,7 +114,7 @@ Although this feature appears in `Manage Projects`, it is currently (as of 2020-
 
 ## When you have multiple raters in a course
 
-It may be common for an instructor and one or more teaching assistants (TAs) to share the task of rating the groups. This is especially desirable for courses with a large number of groups. There are three recommended ways to approach this.
+It may be common for an instructor and one or more teaching assistants (TAs) to share the task of rating the groups. This is especially desirable for courses with a large number of groups. There are three recommended methods.
 
 ### Method 1: Use RubricApp's sharing feature
 
