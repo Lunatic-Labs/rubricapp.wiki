@@ -66,7 +66,7 @@ Ideally, create the new Evaluation before the class period begins.
 
 4. The website will take you directly into the rating page.
 
-# Rating groups
+# Rating your groups
 
 You can rate groups either during class or outside of class, depending on what you are evaluating.
 
