@@ -96,7 +96,7 @@ As the instructor, during or after class you might be curious if any groups were
 
 2. Find your Project in the list (e.g., Teamwork). Click its `Manage` button.
 
-3. Find the Evaluation you want to see the progress for. You'll see two items listing the number of Complete and Incomplete groups. The definition of "Complete" is that **at least one** category has been rated for that group. If you click a group's name, it will take you to the rating page.
+3. Find the Evaluation you want to see the progress for. You'll see two items listing the number of Complete and Incomplete groups. The definition of "Complete" is that **at least one** category has been saved for that group. If you click a group's name, it will take you to the rating page.
 
 4. If you do want to see which categories have been rated for a given group, you can click `Display all details` and look for checkmarks in every column.
 
