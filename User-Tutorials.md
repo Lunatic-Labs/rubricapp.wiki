@@ -160,3 +160,11 @@ You should use this method if:
 * You want TAs to only have access to a subset of groups
 
 Each staff member creates their own Project with just their own subset of the class roster. Each staff member has to manage their Project separately. If you still want one person (e.g., the instructor) to be able to view all of these individual Projects, you can use the Sharing feature (Method 1) but in reverse. That is, have each TA share their project with the instructor.
+
+## Editing the roster file
+
+(coming soon)
+
+## Editing the rubric file
+
+(coming soon)
