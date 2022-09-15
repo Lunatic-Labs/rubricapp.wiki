@@ -300,11 +300,91 @@ class validate_project_json_file(object):
 The class definition for the validator of JSON rubric files. Is set to find parameters that it needs for the rubric, making sure that they are met accordingly. Otherwise, it will throw an exception if any parameters are missing.
 
 ### Lines 256-261: Roster and Rubric form validator setup.
+
+```
+# flaskform for wtf
+class ProjectForm(FlaskForm):
+    project_name = StringField('Project Name',
+                               validators=[validators.InputRequired(), validators.Length(min=3, max=150), NameValidator()], description="3-150 characters")
+    project_description = StringField('Description', validators=[validators.Length(min=0, max=255)], description="0-255 characters")
+    student_file = FileField('Roster', validators=[validators.InputRequired(), validate_project_student_file()])
+    json_file = FileField('Rubric', validators=[validators.InputRequired(), validate_project_json_file()])
+```
+The class definition for wtforms. It serves as the input method to upload form files for both Rubrics and Rosters.
+
 ### Lines 265-291: Messaging setup with methods.
+
+```
+# messages for the project_profile page
+class ManageProjectMessage:
+    def __init__(self, path, message, type):
+        self.path = path
+        self.message = message
+        self.type = type
+```
+A class to represent Project comments.
+
+```
+class ManageProjectMessages:
+    UserNotFound = ManageProjectMessage("unf", "User not found", "negative")
+    Created = ManageProjectMessage("create", "Permission successfully created", "positive")
+    NotYourself = ManageProjectMessage("self", "You cannot give permission to yourself", "negative")
+    Failed = ManageProjectMessage("fail", "Failed to create permission for unknown reason", "negative")
+    NoMessage = ManageProjectMessage("success", "", "none")
+    UpdatedAuthority = ManageProjectMessage("upauth", "successfully updated authority", "positive")
+    DeletedPerm = ManageProjectMessage("delperm", "successfully delete permission", "positive")
+    FailedUpAuth = ManageProjectMessage("failupauth", "failure to update authority", "negative")
+
+    @classmethod
+    def lookup(cls, msg):
+        return {cls.UserNotFound.path: cls.UserNotFound,
+                cls.Created.path: cls.Created,
+                cls.NotYourself.path: cls.NotYourself,
+                cls.Failed.path: cls.Failed,
+                cls.NoMessage.path: cls.NoMessage,
+                cls.UpdatedAuthority.path: cls.UpdatedAuthority,
+                cls.DeletedPerm.path: cls.DeletedPerm,
+                cls.FailedUpAuth.path: cls.FailedUpAuth}[msg]
+```
+This class validates whether a comment results in any error condition. It also has a method to check for these potential errors, displaying the message if there are none.
 
 ## Pages:
 ### Lines 296-298: The main home page.
+
+```
+@app.route('/')
+def index():
+    return render_template('index.html')
+```
+This defines the base directory for the page, namely, index.html.
+
 ### Lines 302-321: The login page.
+
+```
+#log in function; Access User table
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    form = LoginForm()
+
+    # login validator
+    if form.validate_on_submit():
+        user = User.query.filter_by(username=form.email.data).first()
+        if user:
+            if check_password_hash(user.password, form.password.data):
+                login_user(user, remember=form.remember.data)
+                # instructor jump to instructor page, student jump to student page
+                # if(user.instructor == "1"):
+                return redirect(url_for('instructor_project')) # jacky: after login, users are directed to the Rubric page, instead of Overview page
+
+            else:
+                return render_template('login.html', msg="password not correct", form=form)
+        else:
+            return render_template('login.html', msg="user doesn't exist", form=form)
+
+    return render_template('login.html', msg="", form=form)
+```
+This defines the directory for the login page. It takes into account whether the one accessing is a teacher or a student, and redirects them as such.
+
 ### Lines 324-348: The sign-up page.
 ### Lines 352-363: The instructor dashboard page.
 ### Lines 366-394: Rubric management page: private.
