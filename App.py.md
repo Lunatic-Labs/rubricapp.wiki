@@ -81,7 +81,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login'
 ```
-This initializes Bootstrap, SQLAlchemy, and the login_mannager services.
+This initializes Bootstrap, SQLAlchemy, and the login_manager services.
 
 ```
 class User(UserMixin, db.Model):
@@ -156,7 +156,16 @@ class DefaultRubric(UserMixin, db.Model):
 These are the migration definitions for the DefaultRubric table. This seems to be a sample rubric structure.
 
 ```
+# sending emails usually takes a long time; this table record information of the process of email sending
+class EmailSendingRecord(UserMixin, db.Model):
+    project_name = db.Column(db.String(150), primary_key=True)
+    project_owner = db.Column(db.String(30), primary_key=True)
+    eva_name = db.Column(db.String(150), primary_key=True)
+    num_of_tasks = db.Column(db.Integer, nullable=True)
+    num_of_finished_tasks = db.Column(db.Integer, nullable=True)
 ```
+These are the migration definitions for the EmailSendingRecord table. Exists to keep track of emails sent.
+
 ### Lines 149-152: Setting base directory for pages.
 ### Lines 156-174: Login manager setup.
 ### Lines 179-252: Validator setup and validation cases.
