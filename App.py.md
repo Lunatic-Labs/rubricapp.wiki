@@ -167,7 +167,51 @@ class EmailSendingRecord(UserMixin, db.Model):
 These are the migration definitions for the EmailSendingRecord table. Exists to keep track of emails sent.
 
 ### Lines 149-152: Setting base directory for pages.
+
+```
+# SET THE BASE DIRECTORY
+os.chdir(files_dir)
+base_directory = os.getcwd()
+home_directory = base_directory
+base_directory = base_directory + "/users"
+```
+These lines set up the base directory to host the website. This directory will be used as a base to reference other folders and files inside the directory.
+
 ### Lines 156-174: Login manager setup.
+
+```
+# login manager is a extension library for login system including login_required
+# login_required
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
+```
+The call for login_manager's user_loader function is followed by a function that queries the current user's id.
+
+```
+class LoginForm(FlaskForm):
+    email = StringField('Email', validators=[validators.InputRequired(), validators.Email(message='Invalid email'), validators.Length(max=255)])
+    password = PasswordField('Password', validators=[validators.InputRequired(), validators.Length(min=8, max=80)])
+    remember = BooleanField('Remember me')
+```
+A class definition for the login form.
+
+```
+class RegisterForm(FlaskForm):
+    email = StringField('Email', validators=[validators.InputRequired(), validators.Email(message='Invalid email'), validators.Length(max=255)])
+    password = PasswordField('Password', validators=[validators.InputRequired(), validators.Length(min=8, max=80), validators.EqualTo('checkpassword', message='Passwords must match')], description="password size between 8-80")
+    checkpassword = PasswordField('Check Password', validators=[validators.InputRequired(), validators.Length(min=8, max=80)], description="write password again")
+```
+A class definition for the registration form. Note the use of the previously defined validators to sanitize input.
+
+
+```
+@register.filter(is_safe=True)
+def js(obj):
+    return mark_safe(json.dumps(obj))
+```
+A call to sanitize the input received as JSON files.
+
 ### Lines 179-252: Validator setup and validation cases.
 ### Lines 256-261: Roster and Rubric form validator setup.
 ### Lines 265-291: Messaging setup with methods.
