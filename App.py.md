@@ -1,4 +1,6 @@
 ## Modules used:
+<details>
+
 - flask and bootstrap
 - wtforms
 - sqlalchemy
@@ -24,14 +26,137 @@
 - smtplib
 - email.message
 - concurrent.futures
-
+</details>
 
 # 				main code:
 
-## Classes:
+## Instantiations:
 ### Lines 37-51: Django initialization to set page directories.
-### Lines 53-66: Flask initialization and sqlalchemy database deployment
+
+```
+register = Library()
+
+
+
+# file directory
+# requirement of two arguments: file address of app.py and fire address of root directory.
+files_dir = None
+if len(sys.argv) > 1:
+    files_dir = sys.argv[1]
+elif platform.node() in ['rubric.cs.uiowa.edu', 'rubric-dev.cs.uiowa.edu']:
+    files_dir = "/var/www/wsgi-scripts/rubric"
+else:
+    print(
+        "Requires argument: path to put files and database (suggestion is `pwd` when already in directory containing app.py)")
+    sys.exit(1)
+```
+This portion of the code sets the main directory for the app to the current directory (The first argument aka argv[1]). A dot is mainly used to refer to the current directory being used. Otherwise, it will inform the end-user on how to set an instantiation.
+
+### Lines 53-66: Flask initialization and sqlalchemy database deployment.
+
+```
+app = Flask(__name__)
+app.config['SECRET_KEY'] = 'Thisissupposedtobesecret!'
+if platform.node() in ['rubric.cs.uiowa.edu', 'rubric-dev.cs.uiowa.edu']:
+    dbpass = None
+    with open ("{}/dbpass".format(files_dir), 'r') as f:
+        dbpass = f.readline().rstrip()
+
+    dbuser = None
+    with open ("{}/dbuser".format(files_dir), 'r') as f:
+        dbuser = f.readline().rstrip()
+
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://{0}:{1}@127.0.0.1/rubric'.format(dbuser, dbpass)
+else:
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///{}/account.db'.format(files_dir)
+```
+This is the main Flask instantiation call. It will write the database location for SqlAlchemy and place it in the proper directory. It can work with both MySQL and SQLite.
+
 ### Lines 68-144: Database migration specifics.
+
+```
+bootstrap = Bootstrap(app)
+db = SQLAlchemy(app)
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = 'login'
+```
+This initializes Bootstrap, SQLAlchemy, and the login_mannager services.
+
+```
+class User(UserMixin, db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    #use username or email to login
+    username = db.Column(db.String(30), unique=True, nullable=False)
+    email = db.Column(db.String(255), unique=True, nullable=False)
+    password = db.Column(db.String(80), nullable=False)
+    #role in university; ex. instructor or ta
+    role = db.Column(db.String(20), nullable=True)
+    University = db.Column(db.String(255), nullable=True)
+    #self introduction
+    description = db.Column(db.String(255), nullable=True)
+```
+These are the migration definitions for the User table.
+
+```
+class Permission(UserMixin, db.Model):
+    #project_id is made up with projectname, owner, shareto
+    project_id = db.Column(db.String(255), primary_key=True)
+    owner = db.Column(db.String(30), nullable=False)
+    shareTo = db.Column(db.String(30), nullable=False)
+    #project is project name
+    project = db.Column(db.String(150), nullable=False)
+    status = db.Column(db.String(50), nullable=False)
+```
+These are the migration definitions for the Permission table.
+
+```
+class Project(UserMixin, db.Model):
+    project_name = db.Column(db.String(150), primary_key=True)
+    owner = db.Column(db.String(30), primary_key=True)
+    project_status = db.Column(db.String(50), nullable=False)
+    description = db.Column(db.String(255), nullable=True)
+```
+These are the migration definitions for the Project table.
+
+```
+class Evaluation(UserMixin, db.Model):
+    #sharer of project can also create evaluation (or not allowed); still undecided
+    eva_name = db.Column(db.String(150), primary_key=True)
+    project_name = db.Column(db.String(150), primary_key=True)
+    project_owner = db.Column(db.String(30), primary_key=True)
+    owner = db.Column(db.String(30), nullable=False)
+    description = db.Column(db.String(255), nullable=True)
+    last_edit = db.Column(db.String(30), nullable=True)
+```
+These are the migration definitions for the Evaluation table.
+
+```
+# not using this table right now
+# designed to send messages among users
+class Notification(UserMixin, db.Model):
+    notification_id = db.Column(db.Integer, primary_key=True)
+    from_user = db.Column(db.String(30), nullable=False)
+    to_user = db.Column(db.String(50), nullable=False)
+    message_type = db.Column(db.String(50), nullable=False)
+    message_content = db.Column(db.String(255), nullable=True)
+    status = db.Column(db.String(50), nullable=False)
+    time = db.Column(db.String(50), nullable=False)
+    appendix = db.Column(db.String(255), nullable=True)
+```
+These are the migration definitions for the Notification table. Will probably remain unused.
+
+```
+# besides uploading rubric, we also offer default rubric
+class DefaultRubric(UserMixin, db.Model):
+    json_name = db.Column(db.String(150), primary_key=True)
+    json_description = db.Column(db.String(500), nullable=True)
+    json_owner = db.Column(db.String(30), nullable=True)
+```
+These are the migration definitions for the DefaultRubric table. This seems to be a sample rubric structure.
+
+```
+```
 ### Lines 149-152: Setting base directory for pages.
 ### Lines 156-174: Login manager setup.
 ### Lines 179-252: Validator setup and validation cases.
