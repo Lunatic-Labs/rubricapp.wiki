@@ -386,7 +386,56 @@ def login():
 This defines the directory for the login page. It takes into account whether the one accessing is a teacher or a student, and redirects them as such.
 
 ### Lines 324-348: The sign-up page.
+
+```
+#sign up function; Access User table
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+    form = RegisterForm()
+
+    # signup validator
+    if form.validate_on_submit():
+        # check if the user and email has existed in the database
+        email_is_taken = User.query.filter_by(email=form.email.data).first()
+        if email_is_taken:
+            return render_template('signup.html', form=form, msg="That email address is already associated with an account")
+        else:
+            hashed_password = generate_password_hash(form.password.data, method='sha256')
+            # In issue 28, we changed username to be email, we saved the username section as we don't need to change the table
+            new_user = User(username=form.email.data, email=form.email.data, password=hashed_password)
+            db.session.add(new_user)
+            db.session.commit()
+
+            # After making sure that the new user is created, the user's private folder can be created by using the user name
+
+            path_to_user_folder = "{}/{}".format(base_directory, new_user.username)
+            os.mkdir(path_to_user_folder)
+
+            return redirect(url_for('login'))
+
+    return render_template('signup.html', form=form, msg="")
+```
+This defines the sign-up page. It will make sure that the input information given has not already been taken, and will proceed to make a user folder given the fields are unique. It will then redirect to the login page.
+
 ### Lines 352-363: The instructor dashboard page.
+
+```
+# home page
+@app.route('/instructor_dashboard')
+@login_required
+def instructor_dashboard():
+    # Load all projects to instructor_dashboard
+    # Find all projects in User's private folder by using current user
+
+    path_to_current_user = "{}/{}".format(base_directory, current_user.username)
+    project_list = [x.project for x in Permission.query.filter_by(owner=current_user.username, shareTo=current_user.username).all()]
+    project_len = len(project_list)
+
+    return render_template('instructor_dashboard.html', name=current_user.username, project_list=project_list,
+                           project_len=project_len)
+```
+This renders the instructor dashboard home page. It queries all the projects currently available and displays them.
+
 ### Lines 366-394: Rubric management page: private.
 ### Lines 398-489: Rubric management page: public.
 ### Lines 492-511: Project page for group management?
