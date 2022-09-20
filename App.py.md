@@ -600,10 +600,184 @@ This is the page to manage worksheets for several students. It also checks for e
 
 ## CRUD operations:
 ### Lines 514-543: Evaluation CRUD Delete.
+
+```
+@app.route('/delete_eva/<string:project_id>/<string:evaluation>/<string:group>/<string:grader>/<string:datetime>',
+           methods=['GET', 'POST'])
+@login_required
+def delete_eva(project_id, evaluation, group, grader, datetime):
+    project = Permission.query.filter_by(project_id=project_id).first()
+    path_to_evaluation_xlsx = "{}/{}/{}/evaluation.xlsx".format(base_directory, current_user.username, project.project)
+    evaluation_workbook = openpyxl.load_workbook(path_to_evaluation_xlsx)
+    evaluation_worksheet = evaluation_workbook['eva']
+    group_worksheet = evaluation_workbook['group']
+    allgroups = select_by_col_name('groupid', group_worksheet)
+    students_worksheet = evaluation_workbook['students']
+
+    index = int(select_index_by_group_eva_owner_date(evaluation, group, grader, datetime, evaluation_worksheet))
+    evaluation_worksheet.delete_rows(index, 1)
+
+    # check whether all group have at least one empty grade in this evaluation
+    group_col_in_eva = set(select_by_col_name('group', evaluation_worksheet))
+    empty_group = [x for x in allgroups if x not in group_col_in_eva]
+
+    students = get_students_by_group(group_worksheet, students_worksheet)
+
+    for empty in empty_group:
+        students_name = []
+        # couple is [email, student_name]
+        for student_couple in students[str(group)]:
+            students_name.append(student_couple[1])
+        empty_row = new_row_generator(str(group), students_name, evaluation, evaluation_worksheet)
+        evaluation_worksheet.append(empty_row)
+    evaluation_workbook.save(path_to_evaluation_xlsx)
+    return redirect(url_for("project_profile", project_id=project_id, msg=ManageProjectMessages.NoMessage.path))
+```
+This operation selects the attributes of a particular evaluation and then proceeds to delete these. It also makes sure to properly delete any empty values.
+
 ### Lines 546-574: Project CRUD Delete.
+
+```
+@app.route('/delete_project/<string:project_id>', methods=['GET', 'POST'])
+@login_required
+def delete_project(project_id):
+    """
+    Delete a project from database
+    :param project_id: project id
+    :return: rerender current page
+    """
+    project = Permission.query.filter_by(project_id=project_id).first()
+    permission_to_delete = Permission.query.filter_by(project=project.project).all()
+    path_to_current_project = "{}/{}/{}".format(base_directory, current_user.username, project.project)
+    if os.path.exists(path_to_current_project):
+        shutil.rmtree(path_to_current_project)
+
+        # after delete the folder, delete all the permissions that were send from the project
+        for permission in permission_to_delete:
+            db.session.delete(permission)
+            db.session.commit()
+
+        # delete the project in project table
+        project_in_database = Project.query.filter_by(project_name=project.project, owner=project.owner).first()
+        db.session.delete(project_in_database)
+        db.session.commit()
+        # FIXME: these messages are not being used
+        msg = "project deleted"
+    else:
+        msg = "the project to be deleted could not be found"
+
+    return redirect(url_for("project_profile_jumptool", project_id=project_id))
+```
+This operation deletes all of the related files and directories for a particular project. It also makes sure to delete any information related to the project in the database.
+
 ### Lines 577-596: Permission CRUD Update.
+
+```
+@app.route('/update_permission/<string:project_id>/<string:project_id_full>', methods=["GET", "POST"])
+@login_required
+def update_permission(project_id, project_id_full):
+    try:
+        submit = request.form['submit']
+        if submit == 'update':
+            authority = request.form['authority']
+            query = Permission.query.filter_by(project_id=project_id).first()
+            query.status = authority
+            db.session.commit()
+            msg = ManageProjectMessages.UpdatedAuthority.path
+        else:
+            query = Permission.query.filter_by(project_id=project_id).first()
+            db.session.delete(query)
+            db.session.commit()
+            msg = ManageProjectMessages.DeletedPerm.path
+    except Exception as e:
+        msg = ManageProjectMessages.FailedUpAuth.path
+
+    return redirect(url_for("project_profile", project_id=project_id_full, msg=msg))
+```
+This modifies the permission status for a particular project. If the authorization checkup fails on submit, an error is raised.
+
 ### Lines 599-635: Permission CRUD Create.
+
+```
+@app.route('/create_permission/<string:project_id>', methods=["GET", "POST"])
+@login_required
+def create_permission(project_id):
+    """
+    This is being used in project_profile.html, which creates permission to a another user to share the rubric. The func-
+    ction first search the typed in username, if the user exist, it creates a permission in Permission table, otherwise
+    it returns to current page with error messages displayed
+    :param project_id: current project id
+    :return: It depends on the validity of typed in username
+    """
+    try:
+        username = request.form.get('username', " ")
+        authority = "overwrite"
+        pending_authority = "pending|{}".format(authority)
+        account_user = User.query.filter_by(username=username).first()
+        if username != current_user.username:
+            if account_user is not None:
+                    # create permission:
+                project = Permission.query.filter_by(project_id=project_id).first()
+                permission_projectid = "{}{}{}{}".format(current_user.username, username, project.project, authority)
+                permission_existed = Permission.query.filter_by(project_id=permission_projectid).first()
+                if permission_existed:
+                    return redirect(url_for("project_profile", project_id=project_id, msg="Permission existed!"))
+                else:
+                    new_permission = Permission(project_id=permission_projectid, owner=current_user.username, shareTo=username,
+                                                project=project.project, status=pending_authority)
+                    db.session.add(new_permission)
+                    db.session.commit()
+
+                    return redirect(url_for("project_profile", project_id=project_id, msg=ManageProjectMessages.Created.path))
+            else:
+                return redirect(url_for("project_profile", project_id=project_id, msg=ManageProjectMessages.UserNotFound.path))
+        else:
+            return redirect(url_for("project_profile", project_id=project_id, msg=ManageProjectMessages.NotYourself.path))
+
+    except:
+        return redirect(url_for("project_profile", project_id=project_id, msg=ManageProjectMessages.Failed.path))
+```
+This creates a permission for any other user. There are three potential outcomes when this operation runs: The permission is created with no problem and the user is notified; The permission is not created because the user does not exist, and the end user is informed; The permission is being created for the same end user, and as such it fails.
+
 ### Lines 638-671: Project CRUD Read (instructor view).
+
+```
+@app.route('/instructor_project', methods=["POST", "GET"])
+@login_required
+def instructor_project():
+    """
+    Load All project and shared project from database for the current user
+    :return: a rendered template with all the projects the current user has
+    """
+    list_of_all_projects = Permission.query.filter_by(shareTo=current_user.username).all()
+    list_of_personal_projects = Permission.query.filter_by(owner=current_user.username,
+                                                           shareTo=current_user.username).all()
+    list_of_shared_project = []
+    for project in list_of_all_projects:
+        flag = True
+        for personal_project in list_of_personal_projects:
+            if project.project_id == personal_project.project_id:
+                flag = False
+        if flag:
+            list_of_shared_project.append(project)
+
+    list_of_personal_project_database = {}
+    list_of_shared_project_database = {}
+    # load the description of project
+    for personal_project in list_of_personal_projects:
+        project_in_project_db = Project.query.filter_by(project_name=personal_project.project,
+                                                        owner=personal_project.owner).first()
+        list_of_personal_project_database[project_in_project_db.project_name] = project_in_project_db
+    for shared_project in list_of_shared_project:
+        project_in_project_db = Project.query.filter_by(project_name=shared_project.project,
+                                                        owner=shared_project.owner).first()
+        list_of_shared_project_database[project_in_project_db.project_name] = project_in_project_db
+    return render_template('instructor_project.html', personal_project_list=list_of_personal_projects,
+                           shared_project_list=list_of_shared_project,
+                           list_of_personal_project_database=list_of_personal_project_database,
+                           list_of_shared_project_database=list_of_shared_project_database)
+```
+
 ### Lines 674-806: Project CRUD Create.
 ### Lines 809-936: Project CRUD Create (By share name).
 ### Lines 939-1053: Project CRUD Create (By share name and owner).
