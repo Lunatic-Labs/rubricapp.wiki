@@ -31,12 +31,10 @@
 # 				main code:
 
 ## Instantiations:
-### Lines 37-51: Django initialization to set page directories.
+### Lines 38-50: Django initialization to set page directories.
 
 ```
 register = Library()
-
-
 
 # file directory
 # requirement of two arguments: file address of app.py and fire address of root directory.
@@ -52,27 +50,31 @@ else:
 ```
 This portion of the code sets the main directory for the app to the current directory (The first argument aka argv[1]). A dot is mainly used to refer to the current directory being used. Otherwise, it will inform the end-user on how to set an instantiation.
 
-### Lines 53-66: Flask initialization and sqlalchemy database deployment.
+### Lines 52-69: Flask initialization and sqlalchemy database deployment.
 
 ```
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'Thisissupposedtobesecret!'
 if platform.node() in ['rubric.cs.uiowa.edu', 'rubric-dev.cs.uiowa.edu']:
     dbpass = None
-    with open ("{}/dbpass".format(files_dir), 'r') as f:
+    with open("{}/dbpass".format(files_dir), 'r') as f:
         dbpass = f.readline().rstrip()
 
     dbuser = None
-    with open ("{}/dbuser".format(files_dir), 'r') as f:
+    with open("{}/dbuser".format(files_dir), 'r') as f:
         dbuser = f.readline().rstrip()
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://{0}:{1}@127.0.0.1/rubric'.format(dbuser, dbpass)
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://{0}:{1}@127.0.0.1/rubric'.format(
+        dbuser, dbpass)
 else:
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///{}/account.db'.format(files_dir)
-```
-This is the main Flask instantiation call. It will write the database location for SqlAlchemy and place it in the proper directory. It can work with both MySQL and SQLite.
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///{}/account.db'.format(
+        files_dir)
 
-### Lines 68-144: Database migration specifics.
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+```
+This is the main Flask instantiation call. It will write the database location for SqlAlchemy and place it in the proper directory. It can work with both MySQL and SQLite. A global config parameter is also set to false ('SQLALCHEMY_TRACK_MODIFICATIONS'). 
+
+### Lines 71-148: Database migration specifics.
 
 ```
 bootstrap = Bootstrap(app)
@@ -166,7 +168,7 @@ class EmailSendingRecord(UserMixin, db.Model):
 ```
 These are the migration definitions for the EmailSendingRecord table. Exists to keep track of emails sent.
 
-### Lines 149-152: Setting base directory for pages.
+### Lines 153-157: Setting base directory for pages.
 
 ```
 # SET THE BASE DIRECTORY
@@ -177,7 +179,7 @@ base_directory = base_directory + "/users"
 ```
 These lines set up the base directory to host the website. This directory will be used as a base to reference other folders and files inside the directory.
 
-### Lines 156-174: Login manager setup.
+### Lines 163-187: Login manager setup.
 
 ```
 # login manager is a extension library for login system including login_required
