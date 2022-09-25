@@ -637,7 +637,7 @@ def delete_eva(project_id, evaluation, group, grader, datetime):
 ```
 This operation selects the attributes of a particular evaluation and then proceeds to delete these. It also makes sure to properly delete any empty values.
 
-### Lines 546-574: Project CRUD Delete.
+### Lines 607-638: Project CRUD Delete.
 
 ```
 @app.route('/delete_project/<string:project_id>', methods=['GET', 'POST'])
@@ -672,7 +672,7 @@ def delete_project(project_id):
 ```
 This operation deletes all of the related files and directories for a particular project. It also makes sure to delete any information related to the project in the database.
 
-### Lines 577-596: Permission CRUD Update.
+### Lines 641-660: Permission CRUD Update.
 
 ```
 @app.route('/update_permission/<string:project_id>/<string:project_id_full>', methods=["GET", "POST"])
@@ -698,7 +698,7 @@ def update_permission(project_id, project_id_full):
 ```
 This modifies the permission status for a particular project. If the authorization checkup fails on submit, an error is raised.
 
-### Lines 599-635: Permission CRUD Create.
+### Lines 663-702: Permission CRUD Create.
 
 ```
 @app.route('/create_permission/<string:project_id>', methods=["GET", "POST"])
@@ -741,7 +741,7 @@ def create_permission(project_id):
 ```
 This creates a permission for any other user. There are three potential outcomes when this operation runs: The permission is created with no problem and the user is notified; The permission is not created because the user does not exist, and the end user is informed; The permission is being created for the same end user, and as such it fails.
 
-### Lines 638-671: Project CRUD Read (instructor view).
+### Lines 705-739: Project CRUD Read (instructor view).
 
 ```
 @app.route('/instructor_project', methods=["POST", "GET"])
