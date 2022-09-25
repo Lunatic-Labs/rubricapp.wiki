@@ -214,7 +214,7 @@ def js(obj):
 ```
 A call to sanitize the input received as JSON files.
 
-### Lines 179-252: Validator setup and validation cases.
+### Lines 190-278: Validator setup and validation cases.
 
 ```
 #Validator is function which checks whether the information is correct before proceed;
@@ -301,7 +301,7 @@ class validate_project_json_file(object):
 ```
 The class definition for the validator of JSON rubric files. Is set to find parameters that it needs for the rubric, making sure that they are met accordingly. Otherwise, it will throw an exception if any parameters are missing.
 
-### Lines 256-261: Roster and Rubric form validator setup.
+### Lines 281-290: Roster and Rubric form validator setup.
 
 ```
 # flaskform for wtf
@@ -314,7 +314,7 @@ class ProjectForm(FlaskForm):
 ```
 The class definition for wtforms. It serves as the input method to upload form files for both Rubrics and Rosters.
 
-### Lines 265-291: Messaging setup with methods.
+### Lines 301-326: Messaging setup with methods.
 
 ```
 # messages for the project_profile page
@@ -351,7 +351,7 @@ class ManageProjectMessages:
 This class validates whether a comment results in any error condition. It also has a method to check for these potential errors, displaying the message if there are none.
 
 ## Pages:
-### Lines 296-298: The main home page.
+### Lines 329-331: The main home page.
 
 ```
 @app.route('/')
