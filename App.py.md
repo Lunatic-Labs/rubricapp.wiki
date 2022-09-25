@@ -360,7 +360,7 @@ def index():
 ```
 This defines the base directory for the page, namely, index.html.
 
-### Lines 302-321: The login page.
+### Lines 334-355: The login page.
 
 ```
 #log in function; Access User table
@@ -387,7 +387,7 @@ def login():
 ```
 This defines the directory for the login page. It takes into account whether the one accessing is a teacher or a student, and redirects them as such.
 
-### Lines 324-348: The sign-up page.
+### Lines 360-387: The sign-up page.
 
 ```
 #sign up function; Access User table
@@ -419,7 +419,7 @@ def signup():
 ```
 This defines the sign-up page. It will make sure that the input information given has not already been taken, and will proceed to make a user folder given the fields are unique. It will then redirect to the login page.
 
-### Lines 352-363: The instructor dashboard page.
+### Lines 390-404: The instructor dashboard page.
 
 ```
 # home page
@@ -438,7 +438,7 @@ def instructor_dashboard():
 ```
 This renders the instructor dashboard home page. It queries all the projects currently available and displays them.
 
-### Lines 366-394: Rubric management page: private rubric list.
+### Lines 409-440: Rubric management page: private rubric list.
 
 ```
 # Manage Rubrics: showing all private rubric;
