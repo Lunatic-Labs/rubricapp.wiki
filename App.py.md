@@ -474,7 +474,7 @@ def project_profile_jumptool():
 ```
 This page is the rubric management page to check for each individual projects related to the user. Serves as a review page.
 
-### Lines 398-489: Rubric management page: Singular showcase
+### Lines 443-545: Rubric management page: Singular showcase
 
 ```
 # Manage Rubrics: show single rubric and its evaluation grading status(graded group, ungraded group, grade table, )
@@ -573,7 +573,7 @@ def project_profile(project_id, msg):
 ```
 This page displays a lot of relevant information on each rubric, as well as its evaluations and details.
 
-### Lines 492-511: Project page for group worksheet management
+### Lines 548-569: Project page for group worksheet management
 
 
 ```
@@ -601,7 +601,7 @@ def managment_group(project_id):
 This is the page to manage worksheets for several students. It also checks for each individual student.
 
 ## CRUD operations:
-### Lines 514-543: Evaluation CRUD Delete.
+### Lines 572-604: Evaluation CRUD Delete.
 
 ```
 @app.route('/delete_eva/<string:project_id>/<string:evaluation>/<string:group>/<string:grader>/<string:datetime>',
