@@ -1321,8 +1321,319 @@ This operation will create a dedicated directory for one evaluation. It makes su
 
 ## Other operations:
 ### Lines 1136-1270: Jump to evaluation page.
-### Lines 1273-1277: dumper function definition.
-### Lines 1278-1404: Receive evaluations.
+
+```
+@app.route(
+    '/jump_to_evaluation_page/<string:project_id>/<string:evaluation_name>/<string:metaid>/<string:group>/<string:msg>',
+    methods=["GET", "POST"])
+@login_required
+def jump_to_evaluation_page(project_id, evaluation_name, metaid, group, msg):
+    # get project by project_id
+    project = Permission.query.filter_by(project_id=project_id).first()
+    # prepare the json data and group numbers before it jumps to evaluation page
+    path_to_load_project = "{}/{}/{}".format(
+        base_directory, project.owner, project.project)
+    myLock = FileLock(path_to_load_project+'.lock', timeout=5)
+    with myLock:
+        with open("{}/TW.json".format(path_to_load_project), 'r')as f:
+            json_data = json.loads(f.read(), strict=False)
+    excelLock = FileLock(
+        "{}/evaluation.xlsx".format(path_to_load_project) + '.lock', timeout=5)
+    with excelLock:
+        eva_workbook = load_workbook(
+            "{}/evaluation.xlsx".format(path_to_load_project))
+        group_worksheet = eva_workbook['group']
+        students_worksheet = eva_workbook['students']
+        meta_worksheet = eva_workbook['meta']
+
+        # data of meta groups
+        meta_group_map_list = []
+        for group_index in range(2, len(list(meta_worksheet.iter_rows())) + 1):
+            meta_group_map_list.append(
+                select_map_by_index(group_index, meta_worksheet))
+        group_col = [x['groupid']
+                     for x in meta_group_map_list if str(x['metaid']) == str(metaid)]
+        # if only click on meta group, by default choose its first group
+        if group == "***None***":
+            group = group_col[0]
+        # check if evaluation exists in the worksheet
+        eva_worksheet = eva_workbook['eva']
+
+        # Transform ROWS in worksheet to DICTIONARY
+        new_row = {}
+        first_row = list(eva_worksheet.iter_rows())[0]
+        for tag in first_row:
+            new_row[tag.value] = ""
+
+        temp_eva = select_row_by_group_id(
+            "eva_name", evaluation_name, eva_worksheet)
+
+        # dictionary contains all data
+        eva_to_edit = {}
+        # list contains only owners
+        owner_list = []
+
+        # first, convert string to time and then pick the latest update which committed by this user.
+        previous_max_date = datetime.datetime.min
+        active_tab_tuple = ()
+        for row in temp_eva:
+            if str(group) == str(row['group_id']):
+                owner_per_row = str(row['owner'])
+                date = str(row['date'])
+                date_datetime = datetime.datetime.strptime(
+                    date, "%Y-%m-%d_%H-%M-%S")
+                # tuple will be unique in this evaluation
+                tuple = (owner_per_row, date)
+                if owner_per_row == current_user.username and date_datetime > previous_max_date:
+                    previous_max_date = date_datetime
+                    active_tab_tuple = tuple
+                owner_list.append(tuple)
+                eva_to_edit[tuple] = row
+
+        if len(active_tab_tuple) == 0:
+            active_tab_tuple = owner_list[0]
+
+        students = get_students_by_group(group_worksheet, students_worksheet)
+        for temp_group in group_col:
+            index = select_index_by_group_eva(
+                evaluation_name, temp_group, eva_worksheet)
+            students_attendence = (eva_worksheet.cell(
+                index[0], 5).value).split("|")
+            print(students_attendence)
+            for temp_student in students[temp_group]:
+                if temp_student[1] in students_attendence:
+                    students[temp_group][students[temp_group].index(
+                        temp_student)].append(1)
+                else:
+                    students[temp_group][students[temp_group].index(
+                        temp_student)].append(0)
+
+        path_to_evaluation_file = "{}/{}/{}/evaluation.xlsx".format(
+            base_directory, project.owner, project.project)
+        evaluation_workbook = openpyxl.load_workbook(path_to_evaluation_file)
+        evaluation_worksheet = evaluation_workbook['eva']
+        meta_worksheet = evaluation_workbook['meta']
+        list_of_eva = select_by_col_name('eva_name', evaluation_worksheet)
+        set_of_eva = set(list_of_eva)
+        dic_of_eva = {}
+
+        dic_of_choosen = {}
+        set_of_meta = set(select_by_col_name('metaid', meta_worksheet))
+
+        meta_group_map_list = []
+        for group_index in range(2, len(list(meta_worksheet.iter_rows())) + 1):
+            meta_group_map_list.append(
+                select_map_by_index(group_index, meta_worksheet))
+
+        for eva in set_of_eva:
+            all_groups_choosen = set()
+            all_groups_not_choosen = set()
+            all_groups = set()
+            choosen = {}
+            for meta in set_of_meta:
+                choosen[meta] = set()
+            total = {}
+            notchoosen = {}
+            for meta in set_of_meta:
+                notchoosen[meta] = set(
+                    [x['groupid'] for x in meta_group_map_list if str(x['metaid']) == str(meta)])
+                total[meta] = set(
+                    [x['groupid'] for x in meta_group_map_list if str(x['metaid']) == str(meta)])
+            # update 9/13: simple profile
+            dic_of_eva[eva] = []
+            temp_eva = select_row_by_group_id(
+                "eva_name", eva, evaluation_worksheet)
+            for eva_row in temp_eva:
+                dic_of_eva[eva].append(eva_row)
+                for (key, value) in eva_row.items():
+                    if (key != "group_id") and (key != "eva_name") and (key != "owner") and (key != "date") and (
+                            key != "students") and (key != "last_updates"):
+                        if (value is not None) and (value != " ") and (value != ""):
+                            meta = [x[0] for x in list(
+                                total.items()) if eva_row["group_id"] in x[1]][0]
+                            choosen[meta].add(eva_row["group_id"])
+                            notchoosen[meta].discard(eva_row["group_id"])
+            for meta in set_of_meta:
+                for choosen_i in choosen[meta]:
+                    all_groups_choosen.add(choosen_i)
+                for notchoosen_j in notchoosen[meta]:
+                    all_groups_not_choosen.add(notchoosen_j)
+                for all_k in total[meta]:
+                    all_groups.add(all_k)
+            dic_of_choosen[eva] = [choosen, notchoosen, total,
+                                   all_groups_choosen, all_groups_not_choosen, all_groups]
+        listOfGroups = dic_of_choosen[evaluation_name][0][metaid]
+        listOfGroupss = []
+        if listOfGroups == set():
+            listOfGroups = listOfGroupss
+        else:
+            for i in listOfGroups:
+                listOfGroupss.append(i)
+            listOfGroups = listOfGroupss
+        return render_template("evaluation_page.html", project=project, json_data=json_data, group=group, metaid=metaid,
+                               group_col=group_col, set_of_meta=set_of_meta, msg=msg, evaluation_name=evaluation_name,
+                               edit_data=eva_to_edit, owner_list=owner_list, students=students,
+                               current_user=current_user.username,
+                               active_tab_tuple=active_tab_tuple,
+                               listOfGroups=listOfGroups)
+```
+This operation will render the main evaluation page along all of its functionalities. It will showcase all of the available evaluations, groups, and relevant information and responses. This could be said to be the page instructors can use to read the evaluations made by the users submitting the responses.
+
+### Lines 1416-1420: dumper function definition.
+
+```
+def dumper(obj):
+    try:
+        return obj.toJSON()
+    except:
+        return obj.__dict__
+```
+This function will serialize each object passed through it so it behaves well as a JSON object inside the python framework.
+
+### Lines 1423-1560: Receive evaluations.
+
+```
+@app.route(
+    '/evaluation_receiver/<project_id>/<string:evaluation_name>/<string:metaid>/<string:group>/<string:owner>/<string:past_date>',
+    methods=["GET", "POST"])
+@login_required
+def evaluation_page(project_id, evaluation_name, metaid, group, owner, past_date):
+    # receive all the data and insert them into xlsx
+    # group id, evaluation name, date time is constant
+    row_to_insert = []
+    group_id = group
+    submit_type = request.form['submit_button']
+    date = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    row_to_insert.append(group_id)
+    row_to_insert.append(evaluation_name)
+    # if edit, create a new row with owner = current user
+    if submit_type == 'edit':
+        row_to_insert.append(current_user.username)
+    else:
+        row_to_insert.append(owner)
+    row_to_insert.append(date)
+    student_list = request.form.getlist('student')
+    if len(student_list) > 0:
+        row_to_insert.append("|".join(student_list))
+    else:
+        row_to_insert.append(" ")
+
+    # The rest are variables from TW
+    # get project by project_id
+    project = Permission.query.filter_by(project_id=project_id).first()
+    path_to_load_project = "{}/{}/{}".format(
+        base_directory, project.owner, project.project)
+    myLock = FileLock(path_to_load_project+'.lock', timeout=5)
+    with myLock:
+        with open("{}/TW.json".format(path_to_load_project), 'r')as f:
+            json_data = json.loads(f.read(), strict=False)
+    for category in json_data['category']:
+        category_name = category['name']
+        for section in category['section']:
+            section_name = section['name']
+            section_name = '{}{}|{}|{}'.format(
+                owner, past_date, category_name, section_name)
+            if section['type'] == 'radio':
+                if submit_type == 'create':
+                    value = request.form.get('{}|{}'.format(
+                        category_name, section['name']), " ")
+                    row_to_insert.append(value)
+                else:
+                    value = request.form.get(section_name, " ")
+                    row_to_insert.append(value)
+            elif section['type'] == 'checkbox':
+                if submit_type == 'create':
+                    value = request.form.getlist(
+                        '{}|{}'.format(category_name, section['name']))
+                    if len(value) != 0:
+                        value = '|'.join(value)
+                    else:
+                        value = " "
+                    row_to_insert.append(value)
+                else:
+                    value = request.form.getlist(section_name)
+                    if len(value) != 0:
+                        value = '|'.join(value)
+                    else:
+                        value = " "
+                    row_to_insert.append(value)
+            else:
+                # text don't need to be saved
+                print('to be continued')
+    path_to_evaluation_file = "{}/evaluation.xlsx".format(path_to_load_project)
+    excelLock = FileLock(path_to_evaluation_file + '.lock', timeout=5)
+    with excelLock:
+        evaluation_workbook = load_workbook(path_to_evaluation_file)
+        evaluation_worksheet = evaluation_workbook['eva']
+        # change the last update by append the current user according to submit type
+        if submit_type == 'update':
+            index = int(
+                select_index_by_group_eva_owner_date(evaluation_name, group_id, owner, past_date, evaluation_worksheet))
+            # delete the old row by index
+            last_comment = select_by_col_name(
+                'comment', evaluation_worksheet)[index - 2]
+            comment = request.form.get(
+                '{}{}|comment'.format(owner, past_date), " ")
+            if comment != " " and last_comment != " ":
+                comment = "{}|{}".format(last_comment, comment)
+            else:
+                comment = last_comment
+            row_to_insert.append(comment)
+            last_update = select_by_col_name(
+                'last_updates', evaluation_worksheet)[index - 2]
+            row_to_insert.append(last_update)
+            evaluation_worksheet.delete_rows(index, 1)
+            evaluation_worksheet.append(row_to_insert)
+
+        elif submit_type == 'create':
+            comment = request.form.get('comment', " ")
+            row_to_insert.append(comment)
+            last_update = current_user.username
+            row_to_insert.append(last_update)
+            evaluation_worksheet.append(row_to_insert)
+
+        elif submit_type == 'edit':
+            comment = request.form.get(
+                '{}{}|comment'.format(owner, past_date), " ")
+            row_to_insert.append(comment)
+            last_update = current_user.username
+            row_to_insert.append(last_update)
+            evaluation_worksheet.append(row_to_insert)
+        elif submit_type == 'overwrite':
+            index = int(
+                select_index_by_group_eva_owner_date(evaluation_name, group_id, owner, past_date, evaluation_worksheet))
+            last_comment = select_by_col_name(
+                'comment', evaluation_worksheet)[index - 2]
+            comment = request.form.get(
+                '{}{}|comment'.format(owner, past_date), " ")
+            if comment != " " and last_comment != " ":
+                comment = "{}|{}".format(last_comment, comment)
+            else:
+                comment = last_comment
+            row_to_insert.append(comment)
+            last_update = select_by_col_name(
+                'last_updates', evaluation_worksheet)[index - 2]
+            last_update = "{}|{}".format(last_update, current_user.username)
+            row_to_insert.append(last_update)
+            evaluation_worksheet.delete_rows(index, 1)
+            evaluation_worksheet.append(row_to_insert)
+
+        # save the workbook
+        evaluation_workbook.save(path_to_evaluation_file)
+
+        # change the last edit
+        evaluation_in_database = Evaluation.query.filter_by(project_name=project.project, project_owner=project.owner,
+                                                            eva_name=evaluation_name).first()
+        evaluation_in_database.last_edit = current_user.username
+        db.session.commit()
+        msg = "The grade has been updated successfully"
+
+        return redirect(
+            url_for('jump_to_evaluation_page', project_id=project_id, evaluation_name=evaluation_name, metaid=metaid,
+                    group=group, owner=owner, msg=msg))
+```
+
+
 ### Lines 1407-1479: Commit evaluation.
 ### Lines 1481-1515: Commit attendance.
 ### Lines 1517-1553: Download Page.
