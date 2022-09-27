@@ -1632,10 +1632,138 @@ def evaluation_page(project_id, evaluation_name, metaid, group, owner, past_date
             url_for('jump_to_evaluation_page', project_id=project_id, evaluation_name=evaluation_name, metaid=metaid,
                     group=group, owner=owner, msg=msg))
 ```
+This operation serves as an API that can be used to create, modify, and read evaluations. It can read the input data and modify it inside an xlsx file in the evaluation directory itself. 
 
+### Lines 1563-1643: Commit evaluation.
 
-### Lines 1407-1479: Commit evaluation.
-### Lines 1481-1515: Commit attendance.
+```
+@app.route(
+    '/evaluation_commit/<project_id>/<string:evaluation_name>/<string:metaid>/<string:group>/<string:owner>/<string:past_date>/<string:category>',
+    methods=["POST"])
+@login_required
+def evaluation_commit(project_id, evaluation_name, metaid, group, owner, past_date, category):
+    try:
+        # receive all the data and insert them into xlsx
+        # group id, evaluation name, date time is constant
+        row_to_insert = []
+        group_id = group
+        #date = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        # The rest are variables from TW
+        # get project by project_id
+        project = Permission.query.filter_by(project_id=project_id).first()
+        path_to_load_project = "{}/{}/{}".format(
+            base_directory, project.owner, project.project)
+        myLock = FileLock(path_to_load_project+'.lock', timeout=5)
+        with myLock:
+            with open("{}/TW.json".format(path_to_load_project), 'r')as f:
+                json_data = json.loads(f.read(), strict=False)
+        category_to_commit = [
+            x for x in json_data['category'] if x['name'] == category][0]
+        category_name = category_to_commit['name']
+        for section in category_to_commit['section']:
+            section_name = section['name']
+            section_name = '{}{}|{}|{}'.format(
+                owner, past_date, category_name, section_name)
+            if section['type'] == 'radio':
+                value = request.form.get(section_name, " ")
+                row_to_insert.append(value)
+            elif section['type'] == 'checkbox':
+                value = request.form.getlist(section_name)
+                if len(value) != 0:
+                    value = '|'.join(value)
+                else:
+                    value = " "
+                row_to_insert.append(value)
+            else:
+                # text don't need to be saved
+                print('to be continued')
+        path_to_evaluation_file = "{}/evaluation.xlsx".format(
+            path_to_load_project)
+        excelLock = FileLock(path_to_evaluation_file + '.lock', timeout=5)
+        with excelLock:
+            evaluation_workbook = load_workbook(path_to_evaluation_file)
+            evaluation_worksheet = evaluation_workbook['eva']
+            # change the last update by append the current user according to submit type
+
+            index = int(
+                select_index_by_group_eva_owner_date(evaluation_name, group_id, owner, past_date, evaluation_worksheet))
+
+            last_update = select_by_col_name(
+                'last_updates', evaluation_worksheet)[index - 2]
+            if last_update != current_user.username:
+                last_update = "{}|{}".format(
+                    last_update, current_user.username)
+            # count the index of category
+            # 1,2,3 unchanged
+            #evaluation_worksheet.cell(index, 4).value = date
+            start_point = 6 + \
+                (list(x['name'] for x in json_data['category']).index(
+                    category))*len(row_to_insert)
+
+            for i in range(0, len(row_to_insert)):
+                # f.write(str(index) + " " + str(i) + str(row_to_insert[i]) + '\n')
+                evaluation_worksheet.cell(
+                    index, start_point + i).value = row_to_insert[i]
+
+            # save the workbook
+            evaluation_workbook.save(path_to_evaluation_file)
+
+            # change the last edit
+            evaluation_in_database = Evaluation.query.filter_by(project_name=project.project, project_owner=project.owner,
+                                                                eva_name=evaluation_name).first()
+            evaluation_in_database.last_edit = current_user.username
+            db.session.commit()
+            msg = "The grade has been updated successfully"
+
+            return jsonify({'success': 'success'})
+    except Exception as e:
+        return jsonify({'error': e})
+```
+This operation serves to commit changes made to an evaluation's structure. It will do this by actively changing the contents of the xlsx file of the evaluation itself.
+
+### Lines 1646-1682: Commit attendance.
+
+```
+@app.route(
+    '/attendence_commit/<project_id>/<string:evaluation_name>/<string:metaid>/<string:group>',
+    methods=["POST"])
+@login_required
+def attendence_commit(project_id, evaluation_name, metaid, group):
+    project = Permission.query.filter_by(project_id=project_id).first()
+    path_to_load_project = "{}/{}/{}".format(
+        base_directory, project.owner, project.project)
+    path_to_evaluation_file = "{}/evaluation.xlsx".format(path_to_load_project)
+    attendence = request.form.getlist("student")
+    if len(attendence) != 0:
+        attendence_string = "|".join(attendence)
+    else:
+        attendence_string = " "
+    excelLock = FileLock(path_to_evaluation_file + '.lock', timeout=5)
+    with excelLock:
+        evaluation_workbook = load_workbook(path_to_evaluation_file)
+        evaluation_worksheet = evaluation_workbook['eva']
+        # change the last update by append the current user according to submit type
+
+        # change attendency in every row which belongs to that group
+        list_of_index = select_index_by_group_eva(
+            evaluation_name, group, evaluation_worksheet)
+        for index in list_of_index:
+            evaluation_worksheet.cell(index, 5).value = attendence_string
+
+        # save the workbook
+        evaluation_workbook.save(path_to_evaluation_file)
+
+        # change the last edit
+        evaluation_in_database = Evaluation.query.filter_by(project_name=project.project, project_owner=project.owner,
+                                                            eva_name=evaluation_name).first()
+        evaluation_in_database.last_edit = current_user.username
+        db.session.commit()
+        msg = "The grade has been updated successfully"
+
+        return jsonify({'success': 'success'})
+```
+This operation will read the responses of an evaluation and assign the total number of attendance with respect to the responses given. A group that does not participate will also be counted as not in attendance.
+
 ### Lines 1517-1553: Download Page.
 ### Lines 1557-1612: Command to download xlsx/html file.
 ### Lines 1614-1619: Download Rubric.
