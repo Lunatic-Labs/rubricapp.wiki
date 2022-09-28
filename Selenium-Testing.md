@@ -18,6 +18,7 @@ Note: `python3` and `pip3` will be used for MacOS and Linux machines. If on Wind
 * Use command `python3 app.py .` to run the local server
 
 ### Running Tests
+* Move into the 'tests' directory
 * In separate terminal instance, use command `python3 <filename>` to execute a Selenium test
 
 
