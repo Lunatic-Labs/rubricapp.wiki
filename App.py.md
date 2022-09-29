@@ -1764,16 +1764,139 @@ def attendence_commit(project_id, evaluation_name, metaid, group):
 ```
 This operation will read the responses of an evaluation and assign the total number of attendance with respect to the responses given. A group that does not participate will also be counted as not in attendance.
 
-### Lines 1517-1553: Download Page.
-### Lines 1557-1612: Command to download xlsx/html file.
-### Lines 1614-1619: Download Rubric.
+### Lines 1685-1724: Download Page.
+
+```
+@app.route('/download_page/<string:project_id>/<string:evaluation_name>/<string:group>/<string:type>/<string:show_score>',
+           methods=['GET', 'POST'])
+@login_required
+# send all grades in the given evaluation
+def download_page(project_id, evaluation_name, group, type, show_score):
+    """
+    Creating an grade report on top of the download_page.html template, it is used in sendEmail function to create grade
+    reports for each group
+    :param project_id: current project id
+    :param evaluation_name: current name of evaluation
+    :param group: current group id
+    :param type:
+    :param show_score: whether or not displaying the score
+    :return: creating a html grade report
+    """
+    # get project by project_id
+    project = Permission.query.filter_by(project_id=project_id).first()
+    path_to_load_project = "{}/{}/{}".format(
+        base_directory, project.owner, project.project)
+    path_to_evaluation_file = "{}/evaluation.xlsx".format(path_to_load_project)
+    eva_workbook = load_workbook(path_to_evaluation_file)
+    group_worksheet = eva_workbook['group']
+    eva_worksheet = eva_workbook['eva']
+    students_worksheet = eva_workbook['students']
+    myLock = FileLock(path_to_load_project+'.lock', timeout=5)
+    with myLock:
+        with open("{}/TW.json".format(path_to_load_project), 'r')as f:
+            json_data = json.loads(f.read(), strict=False)
+    if type == "normal":
+        temp_eva = select_row_by_group_id(
+            "eva_name", evaluation_name, eva_worksheet)
+        temp_eva_in_group = [x for x in temp_eva if x['group_id'] == group]
+
+        students_in_one_group = get_students_by_group(
+            group_worksheet, students_worksheet)[group]
+        msg = "Downloaded grade group{}".format(group)
+
+        return render_template("download_page.html", project=project, json_data=json_data, group=group, msg=msg,
+                               evaluation_name=evaluation_name, students=students_in_one_group,
+                               grades=temp_eva_in_group, show_score=show_score)
+```
+This organizes the evaluations to prepare for printing. Probably deprecated since it includes e-mail features.
+
+### Lines 1727-1787: Command to download Xlsx/Html file.
+
+```
+# download xlsx file or html file
+@app.route('/download/<string:project_id>/<string:evaluation_name>/<string:current_time>', methods=['GET', 'POST'])
+@login_required
+def download(project_id, evaluation_name, current_time):
+    project = Permission.query.filter_by(project_id=project_id).first()
+    path_to_load_project = "{}/{}/{}".format(
+        base_directory, current_user.username, project.project)
+    path_to_evaluation_file = "{}/evaluation.xlsx".format(path_to_load_project)
+    eva_workbook = load_workbook(path_to_evaluation_file)
+    group_worksheet = eva_workbook['group']
+    eva_worksheet = eva_workbook['eva']
+    students_worksheet = eva_workbook['students']
+    students = get_students_by_group(group_worksheet, students_worksheet)
+    myLock = FileLock(path_to_load_project+'.lock', timeout=5)
+    with myLock:
+        with open("{}/TW.json".format(path_to_load_project), 'r')as f:
+            json_data = json.loads(f.read(), strict=False)
+    group_col = []
+    for col_item in list(group_worksheet.iter_cols())[0]:
+        if col_item.value != "groupid":
+            group_col.append(col_item.value)
+    filename = "{}_{}_{}.xlsx".format(
+        project.project, evaluation_name, current_time)
+    if evaluation_name == "all_eva":
+        try:
+            return send_file(path_to_evaluation_file, attachment_filename=filename, as_attachment=True)
+            # msg = "Successfully downloaded"
+            # return redirect(url_for("project_profile_jumptool", project_id=project_id, msg=msg))
+        except Exception as e:
+            print(str(e))
+    else:
+        # response = urllib.request.urlopen(url_for('jump_to_evaluation_page', project_name=project_name, evaluation_name=evaluation_name))
+        # html = response.read()
+        # print(html)
+        new_row = {}
+        first_row = list(eva_worksheet.iter_rows())[0]
+        for tag in first_row:
+            new_row[tag.value] = ""
+        # grab the data that used for this evaluation
+        owner = request.form['owner']
+        temp_eva = select_row_by_group_id(
+            "eva_name", evaluation_name, eva_worksheet)
+        eva_to_edit = {}
+        for group in group_col:
+            for row in temp_eva:
+                if str(group) == str(row['group_id']) and str(owner) == str(row['owner']):
+                    eva_to_edit[str(group)] = row
+        # store the data to a html file and send out(download)
+        msg = ""
+        path_to_html = "{}/{}_{}.html".format(
+            path_to_load_project, project.project, evaluation_name)
+        # remove the old file in case duplicated file existence
+        if os.path.exists(path_to_html):
+            os.remove(path_to_html)
+        myLock = FileLock(path_to_html+'.lock', timeout=5)
+        with myLock:
+            with open(path_to_html, 'w') as f:
+                f.write(render_template("evaluation_page.html", project=project, json_data=json_data, group_col=group_col,
+                                        msg=msg, evaluation_name=evaluation_name, edit_data=eva_to_edit, owner=owner,
+                                        students=students))
+        return send_file(path_to_html, as_attachment=True)
+```
+This queries the evaluation information and formats it into an html/xlsx file in order to download it. The first half deals with the xlsx case, while the second one deals with an HTML document. It also makes sure to validate the directory and remove duplicates
+
+### Lines 1790-1796: Download Rubric.
+
+```
+@app.route('/downloadRubric/<string:type>/<string:name>/<string:owner>', methods=['GET', 'POST'])
+@login_required
+def downloadRubric(type, name, owner):
+    if type == "default":
+        path_to_default_json = "{}/{}/{}".format(
+            home_directory, "Default", name)
+        return send_file(path_to_default_json, attachment_filename=name, as_attachment=True)
+```
+This will create a json file for the rubric and download it for the end user.
+
 ### Lines 1622-1703: Send Email.
-### Lines 1708-1747: Send mail collectivelly to students.
+### Lines 1708-1747: Send mail collectively to students.
 ### Lines 1754-1769: Message reading Page.
 ### Lines 1772-1802: Search Project.
 ### Lines 1805-1877: Search Account.
 ### Lines 1880-1895: Notification system.
-### Lines 1898-1901: Main Student Dashborad page.
+### Lines 1898-1901: Main Student Dashboard page.
 ### Lines 1904-1908: Logout system.
 
 ## Function definitions:
