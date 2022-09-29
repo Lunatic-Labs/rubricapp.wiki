@@ -1890,8 +1890,153 @@ def downloadRubric(type, name, owner):
 ```
 This will create a json file for the rubric and download it for the end user.
 
-### Lines 1622-1703: Send Email.
-### Lines 1708-1747: Send mail collectively to students.
+### Lines 1801-1887: Send Email.
+
+```
+@app.route('/sendEmail/<string:project_id>/<string:evaluation_name>/<string:show_score>', methods=['GET', 'POST'])
+@login_required
+def sendEmail(project_id, evaluation_name, show_score):
+    """
+    This function sends emails to students, part of it uses threadpool to accelerate the process, parameters are passed
+    from project_profile.html
+    :param project_id: current project's id, it is used to locate the current project in Permission table
+    :param evaluation_name: current evaluation name
+    :param show_score: a option which user can choose to send out the grade report with scores displayed or not
+    :return: return to current page
+    """
+    project = Permission.query.filter_by(project_id=project_id).first()
+    path_to_load_project = "{}/{}/{}".format(
+        base_directory, project.owner, project.project)
+    path_to_evaluation_file = "{}/evaluation.xlsx".format(path_to_load_project)
+    eva_workbook = load_workbook(path_to_evaluation_file)
+    group_worksheet = eva_workbook['group']
+    eva_worksheet = eva_workbook['eva']
+    students_worksheet = eva_workbook['students']
+    with open("{}/TW.json".format(path_to_load_project), 'r')as f:
+        json_data = json.loads(f.read(), strict=False)
+    # data of groups
+
+    group_col = []
+    for col_item in list(group_worksheet.iter_cols())[0]:
+        if col_item.value != "groupid":
+            group_col.append(col_item.value)
+    from_email = "Rubric@uiowa.edu"
+    students_emails = select_by_col_name("Email", students_worksheet)
+    total_num_of_email = len(students_emails)
+
+    record_existence = EmailSendingRecord.query.filter_by(project_name=project.project,
+                                                          project_owner=current_user.username, eva_name=evaluation_name).first()
+    if record_existence is None:
+        new_record = EmailSendingRecord(project_name=project.project,
+                                        project_owner=current_user.username,
+                                        eva_name=evaluation_name)
+        db.session.add(new_record)
+        db.session.commit()
+    current_record = EmailSendingRecord.query.filter_by(project_name=project.project,
+                                                        project_owner=current_user.username,
+                                                        eva_name=evaluation_name).first()
+    current_record.num_of_finished_tasks = 0
+    current_record.num_of_tasks = total_num_of_email
+    db.session.commit()
+    # Tried to add the process of building up htmls into threadpool, failed.
+    # with ThreadPoolExecutor(max_workers=10) as executor_building_html:
+    #     for group in group_col:
+    #         students_email = select_students_by_group(group, group_worksheet)
+    #         # grade_of_group = select_row_by_group_id(group)
+    #         # students_in_one_group = get_students_by_group(group_worksheet, students_worksheet)
+    #         # load download_page.html and store it to 'part' which will be attached to message in mail
+    #         file_name = "{}_{}_{}.html".format(project.project, evaluation_name, group)
+    #         path_to_html = "{}/{}".format(path_to_load_project, file_name)
+    #         if os.path.exists(path_to_html):
+    #             os.remove(path_to_html)
+    #         with open(path_to_html, 'w') as f:
+    #             executor_building_html.submit(f.write(download_page(project.project_id, evaluation_name, group, "normal", show_score)))
+    #
+    # with ThreadPoolExecutor(max_workers=10) as executor_sending:
+    #     for group in group_col:
+    #         students_email = select_students_by_group(group, group_worksheet)
+    #         file_name = "{}_{}_{}.html".format(project.project, evaluation_name, group)
+    #         path_to_html = "{}/{}".format(path_to_load_project, file_name)
+    #         if os.path.exists(path_to_html):
+    #             os.remove(path_to_html)
+    #         task_status = executor_sending.submit(send_emails_to_students, group, project, evaluation_name, from_email,
+    #                                               path_to_html, students_email, current_record)
+
+    with ThreadPoolExecutor(max_workers=10) as executor_sending:
+        for group in group_col:
+            students_email = select_students_by_group(group, group_worksheet)
+            file_name = "{}_{}_{}.html".format(
+                project.project, evaluation_name, group)
+            path_to_html = "{}/{}".format(path_to_load_project, file_name)
+            if os.path.exists(path_to_html):
+                os.remove(path_to_html)
+            with open(path_to_html, 'w') as f:
+                f.write(download_page(project.project_id,
+                        evaluation_name, group, "normal", show_score))
+
+            task_status = executor_sending.submit(
+                send_emails_to_students, group, project, evaluation_name, from_email, path_to_html, students_email, current_record)
+    db.session.commit()
+    return redirect(url_for('project_profile', project_id=project_id, msg=ManageProjectMessages.NoMessage.path))
+    # we expect no response from the server
+    # return redirect(url_for('project_profile', project_id=project_id, msg=msg))
+```
+This function prepares the evaluations to send students via e-mail. Possibly deprecated.
+
+### Lines 1890-1937: Send mail collectively to students.
+
+```
+def send_emails_to_students(group, project, evaluation_name, from_email, path_to_html, students_email, current_record):
+    """
+    It was extracted from "sendEmail" function so that threadpool can be easily applied, it interacts with the server
+    and send out emails, and it prints debugging messages at last
+    :param group: current group name
+    :param project: current project name
+    :param evaluation_name: current evaluation name
+    :param from_email: defined in sendEmail function
+    :param path_to_html: it points to the grade report html file of the current group, all group memebers share the same
+    html grade report
+    :param students_email: a list of emails of students in current group
+    :param current_record: sending record (row) in the EmailSendingRecord database, contains three parameters
+    :return: X
+    """
+    subject = "grade: project{}, evaluation{}, group{}".format(
+        project.project, evaluation_name, group)
+    try:
+        index = 0
+        for email in students_email:
+            # create an instance of message
+            if email is not None:
+                subject += str(index)
+                index += 1
+                myLock = FileLock(path_to_html+'.lock')
+                with open(path_to_html, "r") as file_to_html:
+                    subprocess.call(
+                        ["mail", "-s", subject, "-r", from_email, "-a", path_to_html, email])
+                    dateTimeObj = datetime.datetime.now()
+                    timestampStr = dateTimeObj.strftime(
+                        "%d-%b-%Y (%H:%M:%S.%f)")
+                    current_record.num_of_finished_tasks += 1
+                    print("Sent the email to " + email + " at " + timestampStr)
+    except Exception as e:
+        print('Something went wrong' + str(e))
+        msg = ""
+        msg += str(e)
+        msg += "\n"
+        # remove the html file after sending email
+        # in case of duplicated file existence
+    print("Number of finished tasks is: " +
+          str(current_record.num_of_finished_tasks))
+    print("sent to email: " + current_record.last_email)
+    if os.path.exists(path_to_html):
+        os.remove(path_to_html)
+        # if os.path.exists(path_to_pdf):
+        #    os.remove(path_to_pdf)
+    # return redirect(url_for('project_profile', project_id=project_id, msg="success"))
+    # db.session.commit()
+```
+This function serves to send evaluations with the parameter being a group of students. Possibly deprecated.
+
 ### Lines 1754-1769: Message reading Page.
 ### Lines 1772-1802: Search Project.
 ### Lines 1805-1877: Search Account.
