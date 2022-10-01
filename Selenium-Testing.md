@@ -8,6 +8,7 @@ Note: `python3` and `pip3` will be used for MacOS and Linux machines. If on Wind
 * Verify the current version of Chrome installed on your machine
 * The following link will take you to the Chromedriver install page 'https://chromedriver.chromium.org'
 * Install the Chromedriver version that matches the version of Chrome installed
+* Verify Chromedriver is in PATH. Just placing it in the 'tests' directory has given the greatest success
 
 # Running Selenium Tests
 
