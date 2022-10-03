@@ -2037,8 +2037,73 @@ def send_emails_to_students(group, project, evaluation_name, from_email, path_to
 ```
 This function serves to send evaluations with the parameter being a group of students. Possibly deprecated.
 
-### Lines 1754-1769: Message reading Page.
-### Lines 1772-1802: Search Project.
+### Lines 1940-1957: Message reading Page.
+
+```
+@app.route('/account/<string:msg>', methods=['GET', 'POST'])
+@login_required
+def account(msg):
+    # if msg is success, msg = ""
+    if msg == "success":
+        msg = ""
+
+    # load default json files
+    json_list = DefaultRubric.query.all()
+    json_data_of_all_default_rubric = {}
+    for json_file in json_list:
+        path_to_this_json = "{}/{}/{}".format(
+            home_directory, "Default", json_file.json_name)
+        with open(path_to_this_json, 'r') as file:
+            json_data_of_current_json_file = json.loads(
+                file.read(), strict=False)
+        json_data_of_all_default_rubric[json_file.json_name] = json_data_of_current_json_file
+    return render_template('account.html', msg=msg, default_json_list=json_list, json_data_of_all_default_rubric=json_data_of_all_default_rubric)
+```
+This uses the user's assigned JSON to display all of the necessary information on the page. It validates whether the user exists in the first place or not, not taking action if no JSON is found.
+
+### Lines 1960-1996: Search Project.
+
+```
+@app.route('/search_project', methods=['POST'])
+@login_required
+def search_project():
+    """
+    In the account.html, user will active this function when they search rubric by rubric name
+    :return: a list of rubric that has the typed name
+    """
+# flag_project = True
+    # load default json files
+    json_list = DefaultRubric.query.all()
+    json_data_of_all_default_rubric = {}
+    for json_file in json_list:
+        path_to_this_json = "{}/{}/{}".format(
+            home_directory, "Default", json_file.json_name)
+        with open(path_to_this_json, 'r') as file:
+            json_data_of_current_json_file = json.loads(
+                file.read(), strict=False)
+        json_data_of_all_default_rubric[json_file.json_name] = json_data_of_current_json_file
+
+    # search project
+    project_name = request.form.get('project_name')
+    project_items = Project.query.filter_by(project_name=project_name).first()
+    if project_items:
+        list_of_project = Project.query.filter_by(
+            project_name=project_name).all()
+        json_data_of_all_project = {}
+        for project in list_of_project:
+            path_to_this_project_json = "{}/{}/{}/TW.json".format(
+                base_directory, project.owner, project.project_name)
+            with open(path_to_this_project_json, 'r') as file:
+                json_data_of_curr_project = json.loads(
+                    file.read(), strict=False)
+            json_data_of_all_project[project.project_name +
+                                     project.owner] = json_data_of_curr_project
+        return render_template('account.html', msg="", list_of_projects=list_of_project, json_data=json_data_of_all_project, default_json_list=json_list, json_data_of_all_default_rubric=json_data_of_all_default_rubric)
+    else:
+        return render_template('account.html', msg="can't find this rubirc", project_name=project_name)
+```
+This operation serves as a sort of "search" function when the user is at their account page. After submit it will render all of the rubrics that contain the typed input field. It makes a list and populates it for rendering.
+
 ### Lines 1805-1877: Search Account.
 ### Lines 1880-1895: Notification system.
 ### Lines 1898-1901: Main Student Dashboard page.
