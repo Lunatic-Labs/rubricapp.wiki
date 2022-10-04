@@ -2188,8 +2188,32 @@ def search_account():
         msg = "Can't find this user"
         return render_template('account.html', msg=msg)
 ```
+This operation serves as a way to display important information regarding each account in the system. It will also iterate through all of the existing projects to find any project that is related to each account displayed. It will show not only the related projects, but also all of the important details to be presented on screen. The account information is gathered through JSON files, while each project is gathered through directories.
 
-### Lines 1880-1895: Notification system.
+### Lines 2081-2098: Notification system.
+
+```
+@app.route('/notification_receiver/<string:notification_id>', methods=['GET', 'POST'])
+@login_required
+def notification_receiver(notification_id):
+    response = request.form['response']
+    notification = Notification.query.filter_by(
+        notification_id=notification_id).first()
+    permission = Permission.query.filter_by(
+        project_id=notification.appendix).first()
+    authority = permission.status.split('|')[1]
+    if response == 'Decline':
+        db.session.delete(permission)
+        db.session.commit()
+    else:
+        permission.status = authority
+        db.session.commit()
+    notification.status = 'read'
+    db.session.commit()
+    return redirect(url_for('account'))
+```
+This operation simply queries notification objects and determines if it has been read (a 'read' tag), and then this determines whether it is shown again afterwards.
+
 ### Lines 1898-1901: Main Student Dashboard page.
 ### Lines 1904-1908: Logout system.
 
