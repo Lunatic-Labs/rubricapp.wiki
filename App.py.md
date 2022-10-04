@@ -2059,7 +2059,7 @@ def account(msg):
         json_data_of_all_default_rubric[json_file.json_name] = json_data_of_current_json_file
     return render_template('account.html', msg=msg, default_json_list=json_list, json_data_of_all_default_rubric=json_data_of_all_default_rubric)
 ```
-This uses the user's assigned JSON to display all of the necessary information on the page. It validates whether the user exists in the first place or not, not taking action if no JSON is found.
+This uses the assigned JSON to display a message to the user on the page. It validates whether the message exists in the first place or not, not taking action if no JSON is found.
 
 ### Lines 1960-1996: Search Project.
 
@@ -2104,7 +2104,91 @@ def search_project():
 ```
 This operation serves as a sort of "search" function when the user is at their account page. After submit it will render all of the rubrics that contain the typed input field. It makes a list and populates it for rendering.
 
-### Lines 1805-1877: Search Account.
+### Lines 1999-2078: Search Account.
+
+```
+@app.route('/search_account', methods=['GET', 'POST'])
+@login_required
+def search_account():
+    """
+    search by username
+    :return: a list of project the user has
+    """
+    # load default json files
+    json_list = DefaultRubric.query.all()
+    json_data_of_all_default_rubric = {}
+    for json_file in json_list:
+        path_to_this_json = "{}/{}/{}".format(
+            home_directory, "Default", json_file.json_name)
+        with open(path_to_this_json, 'r') as file:
+            json_data_of_current_json_file = json.loads(
+                file.read(), strict=False)
+        json_data_of_all_default_rubric[json_file.json_name] = json_data_of_current_json_file
+
+    # search by account
+    account_username = request.form.get('account_username')
+    account_user = User.query.filter_by(username=account_username).first()
+    if account_user is not None:
+        list_of_all_projects = Permission.query.filter_by(
+            shareTo=account_username).all()
+        list_of_personal_projects = Permission.query.filter_by(owner=account_username,
+                                                               shareTo=account_username).all()
+        list_of_shared_project = []
+        for project in list_of_all_projects:
+            flag = True
+            for personal_project in list_of_personal_projects:
+                if project.project_id == personal_project.project_id:
+                    flag = False
+            if flag:
+                list_of_shared_project.append(project)
+
+        list_of_personal_project_database = {}
+        list_of_shared_project_database = {}
+        # load the description of project
+        # load json data
+        json_data = {}
+        project_eva = {}
+        for personal_project in list_of_personal_projects:
+            project_in_project_db = Project.query.filter_by(project_name=personal_project.project,
+                                                            owner=personal_project.owner).first()
+            list_of_personal_project_database[project_in_project_db.project_name] = project_in_project_db
+            evaluations = Evaluation.query.filter_by(
+                project_name=personal_project.project).all()
+            evaluations_names = [x.eva_name for x in evaluations]
+            project_eva[personal_project.project] = evaluations_names
+            path_to_this_project_json = "{}/{}/{}/TW.json".format(
+                base_directory, personal_project.owner, personal_project.project)
+            json_data[personal_project.project_id] = {}
+            myLock = FileLock(path_to_this_project_json+'.lock', timeout=5)
+            with myLock:
+                with open(path_to_this_project_json, 'r')as f:
+                    this_json_data = json.loads(f.read(), strict=False)
+                    json_data[personal_project.project_id] = this_json_data
+        for shared_project in list_of_shared_project:
+            project_in_project_db = Project.query.filter_by(project_name=shared_project.project,
+                                                            owner=shared_project.owner).first()
+            list_of_shared_project_database[project_in_project_db.project_name] = project_in_project_db
+            evaluations = Evaluation.query.filter_by(
+                project_name=personal_project.project).all()
+            evaluations_names = [x.eva_name for x in evaluations]
+            project_eva[personal_project.project] = evaluations_names
+            json_data[shared_project.project_id] = {}
+            path_to_this_project_json = "{}/{}/{}/TW.json".format(
+                base_directory, shared_project.owner, shared_project.project)
+            myLock = FileLock(path_to_this_project_json+'.lock', timeout=5)
+            with myLock:
+                with open(path_to_this_project_json, 'r')as f:
+                    this_json_data = json.loads(f.read(), strict=False)
+                    json_data[shared_project.project_id] = this_json_data
+        return render_template('account.html', msg="", personal_project_list=list_of_personal_projects,
+                               shared_project_list=list_of_shared_project,
+                               list_of_personal_project_database=list_of_personal_project_database,
+                               list_of_shared_project_database=list_of_shared_project_database, project_eva=project_eva, json_data=json_data, default_json_list=json_list, json_data_of_all_default_rubric=json_data_of_all_default_rubric, flag_2=False)
+    else:
+        msg = "Can't find this user"
+        return render_template('account.html', msg=msg)
+```
+
 ### Lines 1880-1895: Notification system.
 ### Lines 1898-1901: Main Student Dashboard page.
 ### Lines 1904-1908: Logout system.
