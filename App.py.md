@@ -2323,10 +2323,118 @@ def select_index_by_group_eva_owner_date(eva_name, group_id, owner, date, worksh
             return index + 2
     return "nothing find"
 ```
-
-
-###Lines 2296-2305: App initialization.
+This query selects the indexes that are assigned to a group_id, evaluation, and date uploaded. It returns either a particular index or a string if the index is not found.
 
 ```
+def select_row_by_group_id(col_name, col_value, worksheet):
+    # we suppose that the return rows are multiple
+    rows_selected = []
+    rows_in_worksheet = list(worksheet.iter_rows())
+    # index in data_by_col == index in row
+    data_by_col = select_by_col_name(col_name, worksheet)
+    for index_data in range(0, len(data_by_col)):
+        if data_by_col[index_data] == col_value:
+            map_to_append = {}
+            # tranfer the item to item.value
+            for item in rows_in_worksheet[index_data + 1]:
+                # create a map contains keys-values : like "group_id" = 1
+                index_of_item = rows_in_worksheet[index_data + 1].index(item)
+                tag_of_item = rows_in_worksheet[0][index_of_item].value
+                map_to_append[tag_of_item] = item.value
+            # record each row by its group_id
+            # for example : 1:{group_id = 1, date= x/y/z, eva_name = eva3, .....}.
+            rows_selected.append(map_to_append)
+    # if nothing matched, return the empty array;
+    return rows_selected
+```
+This query selects all the rows that share the same group_id. It returns the result in a list.
 
 ```
+# select all students in the group
+# implement in group worksheet
+def select_students_by_group(group, worksheet):
+    students = []
+    groups = select_by_col_name("groupid", worksheet)
+    index_of_group = groups.index(group) + 2
+    row_by_index = list(worksheet.iter_rows())[index_of_group - 1]
+    # the first element in row_by_index is groupid
+    for student in row_by_index[1:]:
+        students.append(student.value)
+    return students
+```
+This query selection will return a list of students given which group they are in.
+
+```
+# generate an empty map with group name and evaluation name
+def new_map_generator(group, eva_name, worksheet):
+    map_to_return = {}
+    tags_of_item = list(worksheet.iter_rows())[0]
+    for tag in tags_of_item:
+        if tag.value == 'group_id':
+            map_to_return[tag.value] = group
+        elif tag.value == 'eva_name':
+            map_to_return[tag.value] = eva_name
+        else:
+            map_to_return[tag.value] = ''
+
+    return map_to_return
+```
+This returns a dictionary that will serve as the structural foundation for each evaluation. Could be considered a somewhat low-level CRUD operation for evaluation.
+
+```
+def new_row_generator(group, students, eva_name, worksheet):
+    row_to_return = []
+    tags_of_item = list(worksheet.iter_rows())[0]
+    for tag in tags_of_item:
+        if tag.value == 'group_id':
+            row_to_return.append(group)
+        elif tag.value == 'eva_name':
+            row_to_return.append(eva_name)
+        elif tag.value == 'date':
+            date = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+            row_to_return.append(date)
+        elif tag.value == 'owner':
+            row_to_return.append(current_user.username)
+        elif tag.value == 'students':
+            students_string = ",".join(students)
+            row_to_return.append(students_string)
+        elif tag.value == 'last_updates':
+            row_to_return.append(current_user.username)
+        else:
+            row_to_return.append(" ")
+    return row_to_return
+```
+This creates a row for a worksheet in the form of a list. It will categorize (or tag) each row using a tag object attribute.
+
+```
+def get_students_by_group(group_worksheet, students_worksheet):
+    return_map = {}
+    for group in list(group_worksheet.iter_rows())[1:]:
+        return_map[group[0].value] = []
+        for email in group[1:]:
+            if email.value is not None:
+                index = select_by_col_name(
+                    'Email', students_worksheet).index(email.value)
+                student_name = select_by_col_name(
+                    'Student', students_worksheet)[index]
+                student_couple = [email.value, student_name]
+                return_map[group[0].value].append(student_couple)
+    return return_map
+```
+This query will return a dictionary of students given their group. It will use student emails as a reference point.
+
+### Lines 2296-2305: App initialization.
+
+```
+# After login===============================================================================================================================
+
+# this variable is expected by the wsgi server
+application = app
+
+if __name__ == '__main__':
+    # db.create_all() # only run it the first time
+    app.run(debug=True)
+
+    # token: MFFt4RjpXNMh1c_T1AQj
+```
+These lines will simply initialize the python program, as well as set a variable for wsgi.
