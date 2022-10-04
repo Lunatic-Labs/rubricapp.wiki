@@ -2214,7 +2214,77 @@ def notification_receiver(notification_id):
 ```
 This operation simply queries notification objects and determines if it has been read (a 'read' tag), and then this determines whether it is shown again afterwards.
 
-### Lines 1898-1901: Main Student Dashboard page.
-### Lines 1904-1908: Logout system.
+### Lines 2101-2104: Main Student Dashboard page.
 
-## Function definitions:
+```
+@app.route('/student_dashboard')
+@login_required
+def student_dashboard():
+    return render_template('student_dashboard.html', name=current_user.username)
+```
+This simply renders the student dashboard page.
+
+### Lines 2107-2111: Logout system.
+
+```
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('index'))
+```
+This serves to change the response of the @login_required lines. It logs the user out.
+
+### Lines 2131-2293: Query function definitions.
+
+```
+def select_by_col_name(col_name, worksheet):
+    first_row = list(worksheet.iter_rows())[0]
+    index_of_col = -1
+    for variables in first_row:
+        if variables.value == col_name:
+            index_of_col = first_row.index(variables)
+    if index_of_col == -1:
+        return "col_name unmatched"
+    else:
+        col = list(worksheet.iter_cols())[index_of_col]
+        data_by_col = []
+        for data in range(1, len(col)):
+            data_by_col.append(col[data].value)
+        return data_by_col
+```
+This worksheet operation selects the column inside a worksheet that matches the worksheet parameter. It returns an array with each row selected.
+
+```
+# index is the row index in xsl
+def select_map_by_index(index, worksheet):
+    list_of_rows = list(worksheet.iter_rows())
+    # row_to_return = []
+    # for item in list_of_rows[index-1]:
+    #     row_to_return.append(item.value)
+    row_selected = list_of_rows[index - 1]
+    tags = list_of_rows[0]
+    map_to_return = {}
+    for tag_index in range(0, len(tags)):
+        tag_value = tags[tag_index].value
+        map_to_return[tag_value] = row_selected[tag_index].value
+    return map_to_return
+```
+This will query all of the cells in a worksheet that share the same index. It will return them in key-value dictionaries according to the tag each is assigned to. Tags are the very first value of the row.
+
+```
+# index is the row index in xsl
+def select_row_by_index(index, worksheet):
+    list_of_rows = list(worksheet.iter_rows())
+    row_to_return = []
+    for item in list_of_rows[index - 1]:
+        row_to_return.append(item.value)
+    return row_to_return
+```
+This will query a selection to all rows that have a particular assigned index. It will return an array of said rows.
+
+###Lines 2296-2305: App initialization.
+
+```
+
+```
