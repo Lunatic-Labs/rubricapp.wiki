@@ -2283,6 +2283,48 @@ def select_row_by_index(index, worksheet):
 ```
 This will query a selection to all rows that have a particular assigned index. It will return an array of said rows.
 
+```
+# select by the groupid and eva name
+def select_index_by_group_eva(eva_name, group_id, worksheet):
+    evaluation_list = select_by_col_name("eva_name", worksheet)
+    group_list = select_by_col_name("group_id", worksheet)
+    list_of_result = []
+    for index in range(0, len(evaluation_list)):
+        if evaluation_list[index] == eva_name and group_list[index] == group_id:
+            list_of_result.append(index + 2)
+    return list_of_result
+```
+This will query a selection of the indexes used given a group_id. It returns an array of indexes.
+
+```
+# group_id and eva_name and owner are primary key in eva worksheet
+def select_index_by_group_eva_owner(eva_name, group_id, owner, worksheet):
+    evaluation_list = select_by_col_name("eva_name", worksheet)
+    group_list = select_by_col_name("group_id", worksheet)
+    owner_list = select_by_col_name("owner", worksheet)
+    list_of_result = []
+    for index in range(0, len(evaluation_list)):
+        if evaluation_list[index] == eva_name and group_list[index] == group_id and owner_list[index] == owner:
+            list_of_result.append(index + 2)
+    return list_of_result
+```
+This query selects the indexes assigned to a particular group_id. It returns an array of indexes.
+
+```
+# find the unique index by eva_name, group id, owner, date
+def select_index_by_group_eva_owner_date(eva_name, group_id, owner, date, worksheet):
+    evaluation_list = select_by_col_name("eva_name", worksheet)
+    group_list = select_by_col_name("group_id", worksheet)
+    owner_list = select_by_col_name("owner", worksheet)
+    date_list = select_by_col_name("date", worksheet)
+    for index in range(0, len(evaluation_list)):
+        if evaluation_list[index] == eva_name and group_list[index] == group_id and owner_list[
+                index] == owner and date == date_list[index]:
+            return index + 2
+    return "nothing find"
+```
+
+
 ###Lines 2296-2305: App initialization.
 
 ```
