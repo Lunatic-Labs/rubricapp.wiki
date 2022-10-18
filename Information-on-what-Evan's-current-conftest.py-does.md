@@ -1,9 +1,8 @@
 Basically, this test configures and sets up the skill builder login and sign-up pages while circumventing the Selenium tests.
 
 
+##
 
-
-***
 import pytest
 from app import create_app
 from flask_login import LoginManager, UserMixin
@@ -42,4 +41,4 @@ def runner(app):
     return app.test_cli_runner()
 
 
-***
+## 
