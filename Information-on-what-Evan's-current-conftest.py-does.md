@@ -3,13 +3,7 @@ Basically, this test configures and sets up the skill builder login and sign-up 
 
 
 
-
-
-
-
-
-
-
+***
 import pytest
 from app import create_app
 from flask_login import LoginManager, UserMixin
@@ -47,3 +41,5 @@ def client(app):
 def runner(app):
     return app.test_cli_runner()
 
+
+***
