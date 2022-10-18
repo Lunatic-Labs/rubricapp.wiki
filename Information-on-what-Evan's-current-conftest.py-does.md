@@ -4,10 +4,15 @@ Basically, this test configures and sets up the skill builder login and sign-up 
 import pytest
 
 from app import create_app
+
 from flask_login import LoginManager, UserMixin
+
 from flask_bootstrap import Bootstrap
+
 from flask_sqlalchemy import SQLAlchemy
+
 from app import Library
+
 from app import User
 
 @pytest.fixture()
