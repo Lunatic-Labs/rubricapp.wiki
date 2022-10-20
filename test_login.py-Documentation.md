@@ -1,6 +1,7 @@
 This test checks whether we can log in using an account by us while circumventing the Selenium Tests/Front End Tests
 
 def test_login_page(client):
+
     """
     GIVEN a Flask application configured for testing
     WHEN the '/' page is requested (GET)
