@@ -1,4 +1,4 @@
-This test checks if we can access evaluations, more specifically evaluations for a specific date.
+This test checks if we as pseudo instructors can access evaluations, more specifically evaluations for a specific date.
 
 import sys
 sys.path.append('..')
