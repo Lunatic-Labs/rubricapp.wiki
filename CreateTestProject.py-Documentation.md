@@ -1,3 +1,5 @@
+The purpose of this test is to create a project circumventing Selenium Tests
+
 import sys
 import flask_login
 sys.path.append('..')
@@ -164,4 +166,3 @@ def delete_project(email, projectName):
 
 
 
-The purpose of this test is to create a project circumventing Selenium Tests
