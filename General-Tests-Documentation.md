@@ -1,4 +1,3 @@
-
 UNIT TESTS:
 
 [New Row Generator Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/new_row_generator_Tests.py) The new row generator test allows us to check if we can create a new row for the rubric while circumventing the UI.
@@ -13,4 +12,6 @@ UNIT TESTS:
 
 [Select Index By Group Eva Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_Tests.py) This allows to go and select each individual evaluation as pseudo students while circumventing the UI.
 
-[Select Index By Group Eva Owner Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_owner_Tests.py) This allows us to go and select each individual evaluation as pseudo instructors while not having to go through the UI 
+[Select Index By Group Eva Owner Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_owner_Tests.py) This allows us to go and select each individual evaluation as pseudo instructors while not having to go through the UI.
+
+[Select Index By Group Eva Owner Date Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_owner_date_Tests.py) This allows us to be pseudo instructors and access evaluations on a specific day while going around the UI.
