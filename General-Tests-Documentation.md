@@ -7,6 +7,8 @@ UNIT TESTS:
 
 [Import Sys:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/import%20sys.py) This allows us to import the necessary systems, libraries, and other tools while circumventing the UI so that we can run the other tests Luis and Jeremy created.
 
-[Runnig Unit Tests test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/runningUnitTests.py) This allows us to just run all of the tests that Jeremy and Luis have created before we change it to fit the modularization that Daniel has done. 
+[Runnig Unit Tests test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/runningUnitTests.py) This allows us just to run all of the tests that Jeremy and Luis have created before we change it to fit the modularization that Daniel has done. 
 
 [Select Column by Name Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_column_by_name_Tests.py) This allows us to go and select each individual column by its name while not going through the UI.
+
+[Select Index By Group Eva Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_Tests.py) This allows to go and select each individual evaluation as pseudo students/pseudo instructors while circumventing the UI. 
