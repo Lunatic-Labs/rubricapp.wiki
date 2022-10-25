@@ -2,11 +2,11 @@ UNIT TESTS:
 
 [New Row Generator Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/new_row_generator_Tests.py) The new row generator test allows us to check if we can create a new row for the rubric while circumventing the UI.
 
-[Create Test Project test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/createTestProject.py) The Create Test Project test allows us to check if we can create a test project and test rubric while circumventing the UI as we are testing the individual functions.
+[Create Test Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/createTestProject.py) The Create Test Project test allows us to check if we can create a test project and test rubric while circumventing the UI as we are testing the individual functions.
 
 [Import Sys:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/import%20sys.py) This allows us to import the necessary systems, libraries, and other tools while circumventing the UI so that we can run the other tests Luis and Jeremy created.
 
-[Runnig Unit Tests test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/runningUnitTests.py) This allows us just to run all of the tests that Jeremy and Luis have created before we change it to fit the modularization that Daniel has done. 
+[Runnig Unit Tests Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/runningUnitTests.py) This allows us just to run all of the tests that Jeremy and Luis have created before we change it to fit the modularization that Daniel has done. 
 
 [Select Column by Name Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_column_by_name_Tests.py) This allows us to go and select each individual column by its name while not going through the UI.
 
