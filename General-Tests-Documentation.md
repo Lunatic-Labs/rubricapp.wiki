@@ -4,7 +4,7 @@ UNIT TESTS:
 
 [Create Test Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/createTestProject.py) The Create Test Project test allows us to check if we can create a test project and test rubric while circumventing the UI as we are testing the individual functions.
 
-[Import Sys Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/import%20sys.py) This allows us to import the necessary systems, libraries, and other tools while circumventing the UI so that we can run the other tests Luis and Jeremy created.
+[Import Sys Code:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/import%20sys.py) This allows us to import the necessary systems, libraries, and other tools while circumventing the UI so that we can run the other tests Luis and Jeremy created.
 
 [Runnig Unit Tests Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/runningUnitTests.py) This allows us just to run all of the tests that Jeremy and Luis have created before we change it to fit the modularization that Daniel has done. 
 
