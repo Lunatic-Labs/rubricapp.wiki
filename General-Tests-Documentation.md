@@ -15,3 +15,5 @@ UNIT TESTS:
 [Select Index By Group Eva Owner Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_owner_Tests.py) This allows us to go and select each individual evaluation as pseudo instructors while not having to go through the UI.
 
 [Select Index By Group Eva Owner Date Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_owner_date_Tests.py) This allows us to be pseudo instructors and access evaluations on a specific day while going around the UI.
+
+[Select Students by Group Tests](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_students_by_group.py) This allows us to check if we can select each group and each student in each specific group while circumventing the UI.
