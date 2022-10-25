@@ -11,4 +11,6 @@ UNIT TESTS:
 
 [Select Column by Name Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_column_by_name_Tests.py) This allows us to go and select each individual column by its name while not going through the UI.
 
-[Select Index By Group Eva Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_Tests.py) This allows to go and select each individual evaluation as pseudo students/pseudo instructors while circumventing the UI. 
+[Select Index By Group Eva Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_Tests.py) This allows to go and select each individual evaluation as pseudo students while circumventing the UI.
+
+[Select Index By Group Eva Owner Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_index_by_group_eva_owner_Tests.py) This allows us to go and select each individual evaluation as pseudo instructors while not having to go through the UI 
