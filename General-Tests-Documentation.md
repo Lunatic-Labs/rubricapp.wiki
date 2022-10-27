@@ -38,4 +38,6 @@ Flask Tests/PyTests:
 
 [Instructor Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_instructor_project.py) This allows us to check if we can log in as a pseudo instructor.
 
-[Login Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_login.py)This test allows us on the Back-End team to check if we can login while circumventing the UI.
+[Login Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_login.py)This test allows us on the Back-End team to check if we can log in while circumventing the UI.
+
+[Sign-Up Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_signup.py) This test allows us, the Back-End team, to check whether we can or can not sign up/create an account while circumventing the UI.
