@@ -34,7 +34,7 @@ Flask Tests/PyTests:
 
 [Index Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_index.py) This test helps us check if we can access the home page of the ELIPSS SkillBuilder website while not going through the UI.
 
-[Instructor Dashboard Test](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_instructor.py) This allows us to check if we can get through the instructor dashboard while bypassing the UI and having to create an account.
+[Instructor Dashboard Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_instructor.py) This allows us to check if we can get through the instructor dashboard while bypassing the UI and having to create an account.
 
 [Instructor Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_instructor_project.py) This allows us to check if we can log in as a pseudo instructor.
 
