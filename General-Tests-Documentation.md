@@ -22,4 +22,6 @@ UNIT TESTS:
 
 [Select Map By Index Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_map_by_index_Tests.py) This just allows us to access the rubric while bypassing the UI
 
-[New Map Generator Test](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_new_map_generator.py) This allows us to test if we can create a new rubric.
+[New Map Generator Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_new_map_generator.py) This allows us to test if we can create a new rubric.
+
+[Select Row by Group ID Test](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_row_by_group_id.py) This allows us to see if we can select each row by each individual group while bypassing the UI
