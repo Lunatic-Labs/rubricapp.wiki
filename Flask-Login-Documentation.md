@@ -1,0 +1,1 @@
+[Flask Login:](https://flask-login.readthedocs.io/en/latest/) Flask Login just provides Flask with a system of user system management. It handles the tasks of logging in, logging out, and remembering the users' sessions over long periods of time.
