@@ -18,4 +18,6 @@ UNIT TESTS:
 
 [Select Students by Group Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_students_by_group.py) This allows us to check if we can select each group and each student in each specific group.
 
-[Test Get Students by Group Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_get_students_by_group.py) This allows to check if we can get individual students from each group.
+[Test Get Students by Group Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_get_students_by_group.py) This allows us to check if we can get individual students from each group.
+
+[Select Map By Index Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_map_by_index_Tests.py) This just allows us to access the rubric while bypassing the UI
