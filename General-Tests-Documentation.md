@@ -1,4 +1,4 @@
-UNIT TESTS:
+**UNIT TESTS:**
 
 [New Row Generator Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/new_row_generator_Tests.py) The new row generator test allows us to check if we can create a new row for the rubric while circumventing the UI.
 
@@ -28,7 +28,7 @@ UNIT TESTS:
 
 [Select Row by Index Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_row_by_index.py) This allows us to check if we can select each individual row by its index.
 
-Flask Tests/PyTests:
+**Flask Tests/PyTests:**
 
 [ConfTest:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/conftest.py) This test just configures the environment so we can run the Flask tests while not going through the UI.
 
