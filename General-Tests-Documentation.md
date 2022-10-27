@@ -20,8 +20,10 @@ UNIT TESTS:
 
 [Test Get Students by Group Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_get_students_by_group.py) This allows us to check if we can get individual students from each group.
 
-[Select Map By Index Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_map_by_index_Tests.py) This just allows us to access the rubric while bypassing the UI
+[Select Map By Index Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_map_by_index_Tests.py) This just allows us to access the rubric while bypassing the UI.
 
 [New Map Generator Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_new_map_generator.py) This allows us to test if we can create a new rubric.
 
-[Select Row by Group ID Test](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_row_by_group_id.py) This allows us to see if we can select each row by each individual group while bypassing the UI
+[Select Row by Group ID Test](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_row_by_group_id.py) This allows us to see if we can select each row by each individual group while bypassing the UI.
+
+[Select Row by Index Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_row_by_index.py) This is allows us to check if we can select each individual row by its index.
