@@ -27,3 +27,7 @@ UNIT TESTS:
 [Select Row by Group ID Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_row_by_group_id.py) This allows us to see if we can select each row by each individual group while bypassing the UI.
 
 [Select Row by Index Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/test_select_row_by_index.py) This allows us to check if we can select each individual row by its index.
+
+Flask Tests/PyTests:
+
+[ConfTest:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/conftest.py) This test just configures the environment so we can run the Flask tests while not going through the UI.
