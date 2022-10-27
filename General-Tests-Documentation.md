@@ -36,4 +36,6 @@ Flask Tests/PyTests:
 
 [Instructor Dashboard Test](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_instructor.py) This allows us to check if we can get through the instructor dashboard while bypassing the UI and having to create an account.
 
-[Instructor Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_instructor_project.py) This allows us to check if we can login as a pseudo instructor.
+[Instructor Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_instructor_project.py) This allows us to check if we can log in as a pseudo instructor.
+
+[Login Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_login.py)This test allows us on the Back-End team to check if we can login while circumventing the UI.
