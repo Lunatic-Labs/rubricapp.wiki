@@ -6,7 +6,9 @@ Flask Login will allow us to store active users' IDs and allow us to easily let 
 
 Flask Login does not however impose a particular database or storage method on us. We are entirely responsible for how the users are loaded. It also doesn't restrict us to just using usernames, passwords, OpenIDs, or any other methods of authentication. Flask Login also does not handle any sort of permissions beyond logged in and logged out. It finally also doesn't handle account registration and account recovery.
 
-To get Flask Login installed on one's laptop/desktop, we would need to type the code below into the command prompt whether it be windows or mac.
+To get Flask Login installed on one's laptop/desktop, we would need to type the code below into the command prompt whether it be windows or mac (obviously there are going to be differences when coding on mac and when coding on windows).
 ```
+
 pip install flask-login
+
 ```
