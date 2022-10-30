@@ -9,6 +9,8 @@ Flask Login does not however impose a particular database or storage method on u
 To get Flask Login installed on one's laptop/desktop, we would need to type the code below into the command prompt whether it be windows or mac (obviously there are going to be differences when coding on mac and when coding on windows).
 ```
 
-pip install flask-login
+$ pip install flask-login
 
 ```
+
+One thing to keep in mind with flask login is that it already comes with the flask library, however, if you need just flask login, then you can install it through the command prompt with the code above.
