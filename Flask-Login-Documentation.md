@@ -4,4 +4,4 @@ There are things that Flask Login will allow us to do and there are things that 
 
 Flask Login will allow us to store active users' IDs and allow us to easily let the users login and out. It will also allow us to restrict the view to the users who are logged in and logged out. Flask Login also allows us to handle the remember me function. It allows us to also protect the users' sessions from cookie thieves.
 
-Flask Login does not however impose a particular database or storage method on us. We are entirely responsible for how the users are loaded.
+Flask Login does not however impose a particular database or storage method on us. We are entirely responsible for how the users are loaded. It also doesn't restrict us to just using usernames, passwords, OpenIDs, or any other methods of authentication.
