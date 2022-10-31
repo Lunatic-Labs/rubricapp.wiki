@@ -18,3 +18,12 @@ One thing to keep in mind with flask login is that it already comes with the fla
 Besides what was previously mentioned on some of the things that Flask Login can do, there are still many features not mentioned.
 
 A key aspect of the Flask Login tool is the Flask Login Manager class. What the Flask Login Manager class does is that it contains the code for one's application and Flask Login to work together.
+
+To set up the Flask Login Manager class, the code you need to write is:
+```
+
+from flask_login import LoginManager
+login_manger = LoginManager()
+
+```
+
