@@ -15,4 +15,6 @@ $ pip install flask-login
 
 One thing to keep in mind with flask login is that it already comes with the flask library, however, if you need just flask login, then you can install it through the command prompt with the code above.
 
-Besides what was previously mention on some of the things that Flask Login can do, there are still many features not mentioned.
+Besides what was previously mentioned on some of the things that Flask Login can do, there are still many features not mentioned.
+
+A key aspect of the Flask Login tool is the Flask Login Manager class.
