@@ -47,3 +47,5 @@
 [Project Profile Jump-Tool Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_project_profile_jumptool.py) These test(s) use GETs and POSTs (when applicable) to the '/project_profile_jumptool' route to check the proper behavior of the @project_profile_jumptool route. 
 
 [Search Account Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_search_account.py) These test(s) use GETs and POSTs (when applicable) to the '/search_account' route to check the proper behavior of the search_account route. 
+
+[Toolbar Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_toolbar.py) This test uses GETs to the routes that the toolbar appears in. Each route that contains the toolbar is listed in the array "routes".behavior of the @instructor_project route. The words/phrases asserted below are what the toolbar contains.  The main purpose of this test is to make sure that other test files do not have unnecessary duplicate code.
