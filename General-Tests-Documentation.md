@@ -45,3 +45,5 @@
 [Create Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_create_project.py) These test(s) use GETs and POSTs (when applicable) to the '/create_project' route to check the proper behavior of the @create_project route. Additionally, these test(s) also determine whether certain key phrases/words appear in the response data.
 
 [Project Profile Jump-Tool Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_project_profile_jumptool.py) These test(s) use GETs and POSTs (when applicable) to the '/project_profile_jumptool' route to check the proper behavior of the @project_profile_jumptool route. Additionally, these test(s) also determine whether certain key phrases/words appear in the response data.
+
+[Search Account Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_search_account.py) These test(s) use GETs and POSTs (when applicable) to the '/search_account' route to check the proper behavior of the search_account route. Additionally, these test(s) also determine whether certain key phrases/words appear in the response data.
