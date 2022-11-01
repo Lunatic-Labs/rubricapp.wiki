@@ -41,3 +41,5 @@
 [Login Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_login.py)This test allows us on the Back-End team to check if we can log in while circumventing the UI.
 
 [Sign-Up Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_signup.py) This test allows us, the Back-End team, to check whether we can or can not sign up/create an account while circumventing the UI.
+
+[Create Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_create_project.py) These test(s) use GETs and POSTs (when applicable) to the '/create_project' route to check the proper behavior of the @create_project route. Additionally, these test(s) also determine whether certain key phrases/words appear in the response data.
