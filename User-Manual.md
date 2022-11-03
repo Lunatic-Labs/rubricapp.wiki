@@ -5,5 +5,4 @@
 
 2.) On the home page, you see many options for different tabs. 
 
-
-   2a.)The page you should decide to go to is the educators page as there are sections to describe what is offered for an educator who decides to use it.
+2a.)The page you should decide to go to is the educator's page as there are sections to describe what is offered for an educator who decides to use it. Right below, you will see a basic offering to educators if one hovers over the educator tab.
