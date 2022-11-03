@@ -27,3 +27,7 @@ login_manger = LoginManager()
 
 ```
 
+Once you set it up, all one needs to do to configure the Login Manager Class is to use the code below.
+```
+login_manager.init_app(app)
+```
