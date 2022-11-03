@@ -1,3 +1,5 @@
+
+![Screenshot (147)](https://user-images.githubusercontent.com/33641285/199771476-c3484026-a064-4e66-a36e-9ce8991945ac.png)
 **How to use ELIPSS SkillBuilder:**
 
 1.) You need to go to the ELIPSS SKillBuilder/Pogil website if you haven't registered with the group yet. [This will take you to the home page of the POGIL/SkillBuilder website.](https://pogil.org/)
