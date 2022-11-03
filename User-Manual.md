@@ -3,4 +3,5 @@
 1.) You need to go to the ELIPSS SKillBuilder/Pogil website if you haven't registered with the group yet. [This will take you to the home page of the POGIL/SkillBuilder website.](https://pogil.org/)
 
 
-2.) Once there you can go to 
+2.) On the home page, you see many options for different tabs. 
+   2a.)The page you should decide to go to is the educators page as there are sections to describe what is offered for an educator who decides to use it.
