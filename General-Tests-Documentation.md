@@ -54,6 +54,4 @@
 
 [Copy Rubric Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_copy_rubric.py)This file (test_copy_rubric.py) contains the functional test(s) for the '/account/success' route. These test(s) use GETs and POSTs (when applicable) to the '/account/success' route to check the proper behavior of the @login route.
 
-[Load Project Test](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_load_project.py) This file (test_load_project.py) contains the functional test(s) for the '/load_project/<string:project_id>/<string:msg>' route.
-These test(s) use GETs and POSTs (when applicable) to the '/load_project/<string:project_id>/<string:msg>'route to check the proper
-behavior of the '/load_project/<string:project_id>/<string:msg>' route.
+[Load Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_load_project.py) This file (test_load_project.py) contains the functional test(s) for the '/load_project/<string:project_id>/<string:msg>' route. These test(s) use GETs and POSTs (when applicable) to the '/load_project/<string:project_id>/<string:msg>' route to check the proper behavior of the '/load_project/<string:project_id>/<string:msg>' route.
