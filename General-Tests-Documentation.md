@@ -30,6 +30,8 @@
 
 **Flask Tests/PyTests:**
 
+[Flask Tests Notes](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/tests_notes.txt) This gives us a basic overview on why there is the header in the tests.
+
 [ConfTest:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/conftest.py) This test just configures the environment so we can run the Flask tests while not going through the UI.
 
 [Index Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_index.py) This test helps us check if we can access the home page of the ELIPSS SkillBuilder website while not going through the UI.
