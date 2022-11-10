@@ -49,3 +49,5 @@
 [Search Account Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_search_account.py) These test(s) use GETs and POSTs (when applicable) to the '/search_account' route to check the proper behavior of the search_account route. 
 
 [Toolbar Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_toolbar.py) This test uses GETs to the routes that the toolbar appears in. Each route that contains the toolbar is listed in the array "routes".behavior of the @instructor_project route. The words/phrases asserted below are what the toolbar contains.  The main purpose of this test is to make sure that other test files do not have unnecessary duplicate code.
+
+[Copy Rubric Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_copy_rubric.py)This file (test_copy_rubric.py) contains the functional test(s) for the '/account/sucess' route. These test(s) use GETs and POSTs (when applicable) to the '/account/success' route to check the proper behavior of the @login route.
