@@ -16,7 +16,7 @@ Note: `python3` and `pip3` will be used for MacOS and Linux machines. If on Wind
 * Running the command `python3 dbcreate.py .` will generate a local database named 'account.db'
 
 ### Running Local Server/App
-* Use command `python3 app.py .` to run the local server
+* Use command `python3 run.py .` to run the local server
 
 ### Running Tests
 * Move into the 'tests' directory
