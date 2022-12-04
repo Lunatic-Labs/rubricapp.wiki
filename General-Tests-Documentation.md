@@ -6,7 +6,7 @@
 
 [Import Sys Code:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/import%20sys.py) This allows us to import the necessary systems, libraries, and other tools while circumventing the UI so that we can run the other tests Luis and Jeremy created.
 
-[Runnig Unit Tests Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/runningUnitTests.py) This allows us just to run all of the tests that Jeremy and Luis have created before we change it to fit the modularization that Daniel has done. 
+[Runnig Unit Tests Test:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/runningUnitTests.py) This allows us just to run all of the tests that were created before we change it to fit the modularization that Daniel has done. 
 
 [Select Column by Name Tests:](https://github.com/Lunatic-Labs/rubricapp/blob/unittests/unittests/select_column_by_name_Tests.py) This allows us to go and select each individual column by its name while not going through the UI.
 
@@ -30,11 +30,11 @@
 
 **Flask Tests/PyTests:**
 
-[Flask Tests Notes:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/tests_notes.txt) This gives us a basic overview on why there is the header in the tests.
+[Flask Tests Notes:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/tests_notes.txt) This gives us a basic overview on why there is a header in the tests.
 
 [ConfTest:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/conftest.py) This test just configures the environment so we can run the Flask tests while not going through the UI.
 
-[Index Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_index.py) This test helps us check if we can access the home page of the ELIPSS SkillBuilder website while not going through the UI.
+[Index Test:](https://github.com/Lunatic-Labs/rubricapp/blob/master/core/tests/functional/test_index.py) This test helps us check if we can access the home page of the ELIPSS SkillBuilder website while not going through the UI.
 
 [Instructor Dashboard Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_instructor.py) This allows us to check if we can get through the instructor dashboard while bypassing the UI and having to create an account.
 
@@ -42,9 +42,9 @@
 
 [Login Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_login.py)This test allows us on the Back-End team to check if we can log in while circumventing the UI.
 
-[Sign-Up Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_signup.py) This test allows us, the Back-End team, to check whether we can or can not sign up/create an account while circumventing the UI.
+[Sign-Up Test:](https://github.com/Lunatic-Labs/rubricapp/blob/master/core/tests/functional/test_signup.py) This test allows us, the Back-End team, to check whether we can or can not sign up/create an account while circumventing the UI.
 
-[Create Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_create_project.py) These test(s) use GETs and POSTs (when applicable) to the '/create_project' route to check the proper behavior of the @create_project route. 
+[Create Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/master/core/tests/functional/test_create_project.py) These test(s) use GETs and POSTs (when applicable) to the '/create_project' route to check the proper behavior of the @create_project route. 
 
 [Project Profile Jump-Tool Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_project_profile_jumptool.py) These test(s) use GETs and POSTs (when applicable) to the '/project_profile_jumptool' route to check the proper behavior of the @project_profile_jumptool route. 
 
@@ -59,3 +59,4 @@
 [Manage Projects Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_manage_projects.py) This file (test_manage_projects.py) contains the functional test(s) for the '/project_profile/<string:project_id>/<string:msg>' route. These test(s) use GETs and POSTs (when applicable) to the '/login' route to check the proper behavior of the @login route.
 
 [Search Project Test:](https://github.com/Lunatic-Labs/rubricapp/blob/evantesting/tests/functional/test_search_project.py) This file (test_search_account.py) contains the functional test(s) for the '/search_project' route. These test(s) use GETs and POSTs (when applicable) to the '/search_account' route to check the proper behavior of the search_project route.
+
